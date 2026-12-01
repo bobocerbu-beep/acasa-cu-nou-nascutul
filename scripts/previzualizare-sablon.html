@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acasă cu nou-născutul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, clinic, editorial: un ghid medical tipărit pentru părinți
+   IDEA broșura de externare a unei maternități bune, cu semnele de alarmă mereu la vedere
+   PICTURE nou-născut înfășat, dormind pe spate pe o saltea goală, desen liniar discret
+   COLOUR alb cald, crem, verde salvie, gri antracit; roșu doar pentru urgențe
+   TYPE Source Serif 4 pentru titluri + Inter pentru text
+   LAYOUT laptop: intro și ilustrație, apoi panoul de alarmă pe toată lățimea; telefon: titlu, ilustrație, căutare, bară fixă de urgență */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf9f5,#151817);--crem:light-dark(#f3eee4,#1e2220);--crem2:light-dark(#e8e0d0,#2a302d);
+--salvie:light-dark(#6f8f78,#8fb099);--salvie2:light-dark(#3f5e49,#b5d1bd);--salvie3:light-dark(#e2eae3,#22302a);
+--ink:light-dark(#2a2d2e,#ecebe6);--gri:light-dark(#5f6566,#a9aeac);--linie:light-dark(#e4dfd5,#323836);
+--alarma:light-dark(#a8261d,#ff8a80);--alarma-bg:light-dark(#fbecea,#3a1e1c);--alarma-btn:#a8261d;
+--atentie:light-dark(#7a5000,#f1c27a);--atentie-bg:light-dark(#faf1de,#33291a);
+--serif:'Source Serif 4','Iowan Old Style',Georgia,serif;--sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--r:20px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+@media(min-width:768px){body{padding-bottom:0}}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.04}
+h2{font-size:clamp(26px,3.4vw,32px)}
+h3{font-size:21px}
+p{margin:0}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--salvie2);outline-offset:2px;border-radius:6px}
+.w{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+.muted{color:var(--gri)}
+.sm{font-size:15px}
+.xs{font-size:13px}
+.nw{white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* antet */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--linie);padding-top:env(safe-area-inset-top)}
+.top .w{display:flex;align-items:center;gap:12px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:17px;line-height:1.15;text-decoration:none;font-weight:600}
+.logo span{max-width:9.5em}
+@media(min-width:600px){.logo span{max-width:none;white-space:nowrap}}
+.al-l{display:none}@media(min-width:600px){.al-l{display:inline}.al-s{display:none}}
+.logo svg{width:32px;height:32px;flex:none}
+.nav{display:none;margin-left:auto;gap:2px}
+.nav a{padding:8px 12px;border-radius:99px;text-decoration:none;color:var(--gri);font-size:15px}
+.nav a:hover,.nav a[aria-current]{background:var(--crem);color:var(--ink)}
+.alarm-btn{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;background:var(--alarma-btn);color:#fff;font-weight:600;text-decoration:none;font-size:15px;white-space:nowrap}
+.burger{width:44px;height:44px;border-radius:99px;border:1px solid var(--linie);background:none;display:grid;place-items:center;cursor:pointer}
+.mob{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--linie);padding:8px 16px 20px;display:none}
+.mob.open{display:block}
+.mob a{display:flex;align-items:center;min-height:48px;padding:0 12px;border-radius:12px;text-decoration:none}
+.mob a:hover{background:var(--crem)}
+@media(min-width:1024px){.nav{display:flex}.alarm-btn{margin-left:8px}.burger{display:none}}
+/* bară urgență mobil */
+.sos{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--linie);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sos a{min-height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;text-decoration:none;font-size:16px}
+.sos .s1{background:var(--alarma-bg);color:var(--alarma)}
+.sos .s2{background:var(--alarma-btn);color:#fff}
+@media(min-width:768px){.sos{display:none}}
+/* hero */
+.hero{background:var(--crem);border-bottom:1px solid var(--linie)}
+.hero .w{display:grid;gap:16px;padding-top:28px;padding-bottom:20px;align-items:center}
+@media(min-width:760px){.hero .w{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);padding-top:64px;padding-bottom:64px}}
+.lead{font-size:20px;color:var(--gri);margin-top:14px;max-width:34ch}
+.cauta{display:flex;gap:8px;margin-top:26px;max-width:560px}
+.cauta .in{position:relative;flex:1}
+.cauta svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--gri)}
+.cauta input{width:100%;height:52px;border-radius:16px;border:1px solid var(--linie);background:var(--bg);padding:0 14px 0 46px;font-size:16px}
+.btn{min-height:48px;border-radius:14px;border:0;background:var(--salvie2);color:light-dark(#fff,#132019);font-weight:600;padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn2{min-height:44px;border-radius:12px;border:1px solid var(--linie);background:none;font-weight:600;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.ilu{width:100%;max-width:260px;justify-self:center}
+@media(min-width:760px){.ilu{max-width:440px}}
+/* alarmă */
+.alarma{margin-top:28px;border:1px solid color-mix(in srgb,var(--alarma) 30%,transparent);background:var(--alarma-bg);border-radius:var(--r);padding:22px;display:grid;gap:20px}
+@media(min-width:860px){.alarma{grid-template-columns:1fr 1fr auto;padding:28px}}
+.alarma h2{color:var(--alarma);display:flex;gap:10px;align-items:center;font-size:26px}
+.alarma ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:7px}
+.alarma li{display:flex;gap:10px}
+.alarma li::before{content:'';width:6px;height:6px;border-radius:9px;background:var(--alarma);margin-top:10px;flex:none}
+.alarma .u li::before{background:var(--atentie)}
+.alarma .act{display:flex;flex-direction:column;gap:8px;justify-content:center}
+.b112{background:var(--alarma-btn);color:#fff;border-radius:16px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:18px;text-decoration:none;padding:0 22px}
+.blist{border:1px solid color-mix(in srgb,var(--alarma) 40%,transparent);color:var(--alarma);border-radius:16px;min-height:52px;display:flex;align-items:center;justify-content:center;font-weight:600;text-decoration:none;padding:0 18px}
+/* secțiuni */
+.sec{padding-top:64px}
+.sec>p.muted{margin-top:8px;max-width:62ch}
+.grid3{display:grid;gap:12px;margin-top:24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));padding:0;list-style:none}
+.card{display:flex;gap:16px;height:100%;padding:20px;border:1px solid var(--linie);border-radius:var(--r);text-decoration:none;background:var(--bg);transition:border-color .15s}
+.card:hover{border-color:var(--salvie)}
+.ic{width:46px;height:46px;border-radius:14px;background:var(--salvie3);color:var(--salvie2);display:grid;place-items:center;flex:none}
+.ic svg{width:22px;height:22px}
+.card b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.25}
+.card span.d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--gri);font-size:15px;margin-top:4px}
+.banda{background:var(--salvie3);border-radius:var(--r);padding:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;border:1px solid color-mix(in srgb,var(--salvie) 45%,transparent);background:var(--bg);text-decoration:none;font-weight:500;cursor:pointer}
+.chip[aria-selected=true]{background:var(--salvie2);color:light-dark(#fff,#132019);border-color:var(--salvie2)}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.scroll>*{flex:none}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid color-mix(in srgb,var(--salvie) 45%,transparent)}
+.tl li{position:relative;padding-bottom:16px}
+.tl li::before{content:'';position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:9px;background:var(--salvie);border:2px solid var(--bg)}
+.two{display:grid;gap:24px;margin-top:8px}
+@media(min-width:760px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+details{border:1px solid var(--linie);border-radius:18px;padding:16px 20px;background:var(--bg)}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+.faqg{display:grid;gap:12px;margin-top:20px}
+@media(min-width:760px){.faqg{grid-template-columns:1fr 1fr}}
+.nota{border-radius:14px;padding:14px 16px}
+.n-at{background:var(--atentie-bg);color:var(--atentie)}
+.n-al{background:var(--alarma-bg);color:var(--alarma)}
+.n-ok{background:var(--salvie3);color:var(--salvie2)}
+.n-in{background:var(--crem);color:var(--ink)}
+.box{border:1px solid var(--linie);border-radius:var(--r);padding:22px}
+footer{margin-top:80px;background:var(--crem);border-top:1px solid var(--linie)}
+footer .w{display:grid;gap:24px;padding-top:40px;padding-bottom:40px}
+@media(min-width:760px){footer .w{grid-template-columns:repeat(3,1fr)}}
+footer a{display:block;margin-bottom:6px}
+/* articol */
+.art{padding-top:28px}
+.crumb{font-size:15px;color:var(--gri)}
+.crumb a{text-decoration:none}
+.arth{display:grid;gap:18px;margin-top:16px}
+@media(min-width:760px){.arth{grid-template-columns:auto 1fr;align-items:start}}
+.arth .ic{width:58px;height:58px;border-radius:18px}
+.arth .ic svg{width:28px;height:28px}
+.banner{display:flex;gap:12px;margin-top:24px;max-width:780px;border:1px solid color-mix(in srgb,var(--atentie) 30%,transparent)}
+.artg{display:grid;gap:36px;margin-top:28px}
+@media(min-width:1024px){.artg{grid-template-columns:240px minmax(0,1fr)}.toc{position:sticky;top:90px;align-self:start}.toc .scroll{flex-direction:column;overflow:visible}.toc .chip{min-height:auto;border:0;padding:5px 8px;border-radius:8px;background:none}.toc .chip:hover{background:var(--crem)}}
+.toc .chip{font-size:15px;min-height:38px;text-align:left}
+.pm{max-width:68ch}
+.pm p{margin:12px 0}
+.pm h3{margin:30px 0 8px;scroll-margin-top:90px}
+.pm ul,.pm ol{margin:12px 0;padding-left:22px}
+.pm li{margin:6px 0;padding-left:3px}
+.pm li::marker{color:var(--salvie)}
+.pm strong{font-weight:650}
+.pm a{color:var(--salvie2)}
+.tabel{overflow-x:auto;margin:16px 0;border:1px solid var(--linie);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;background:var(--crem)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--linie);vertical-align:top}
+tr:last-child td{border-bottom:0}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--linie)}.stack td{display:block;border:0;padding:3px 12px}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--gri)}}
+.sx{margin-top:32px;border:1px solid var(--linie);border-radius:var(--r);padding:20px 22px}
+.sx h2{font-size:22px;display:flex;gap:10px;align-items:center}
+.sx h2 svg{width:22px;height:22px;flex:none}
+.t-normal{background:color-mix(in srgb,var(--salvie3) 70%,var(--bg));border-color:color-mix(in srgb,var(--salvie) 30%,transparent)}
+.t-actiune,.t-evitat{background:var(--crem)}
+.t-medic{background:var(--atentie-bg);border-color:color-mix(in srgb,var(--atentie) 25%,transparent)}
+.t-urgent,.t-apel112{background:var(--alarma-bg);border-color:color-mix(in srgb,var(--alarma) 30%,transparent)}
+.t-urgent h2,.t-apel112 h2{color:var(--alarma)}
+.t-medic h2{color:var(--atentie)}
+.sn{margin-top:48px;scroll-margin-top:90px}
+.ref{list-style:none;padding:0;display:grid;gap:10px;margin-top:16px}
+.ref li{border:1px solid var(--linie);border-radius:14px;padding:14px 16px;font-size:15px}
+.ref a{overflow-wrap:anywhere;color:var(--salvie2)}
+.meta{margin-top:36px;display:grid;gap:8px;background:var(--crem);border-radius:18px;padding:18px 20px;font-size:15px;color:var(--gri)}
+@media(min-width:700px){.meta{grid-template-columns:1fr 1fr}}
+.meta b{color:var(--ink)}
+/* instrumente */
+.tool{display:grid;gap:22px;margin-top:24px}
+@media(min-width:1000px){.tool{grid-template-columns:minmax(0,360px) minmax(0,1fr)}}
+.panel{border:1px solid var(--linie);border-radius:var(--r);padding:20px;background:var(--bg);display:grid;gap:14px;align-content:start}
+label.f{display:grid;gap:6px;font-weight:500}
+.inp{height:50px;width:100%;border-radius:12px;border:1px solid var(--linie);background:var(--bg);padding:0 14px;font-size:16px}
+.inp:focus{border-color:var(--salvie2);outline:none}
+.big{font-family:var(--serif);font-size:clamp(40px,8vw,68px);line-height:1;font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.tbtns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:600px){.tbtns{grid-template-columns:repeat(3,1fr)}}
+.tb{min-height:60px;border-radius:16px;border:1px solid var(--linie);background:var(--bg);font-weight:600;cursor:pointer;font-size:15px}
+.tb:hover{border-color:var(--salvie)}
+.tb:active{background:var(--salvie3)}
+.lst{list-style:none;padding:0;margin:8px 0 0}
+.lst li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--linie)}
+.del{width:44px;height:44px;border-radius:10px;border:0;background:none;color:var(--gri);cursor:pointer;font-size:20px}
+.scala{position:relative;height:12px;border-radius:9px;background:linear-gradient(90deg,var(--salvie3) 0 46.6%,var(--atentie-bg) 46.6% 66.6%,var(--alarma-bg) 66.6%)}
+.scala i{position:absolute;top:50%;width:6px;height:22px;border-radius:3px;background:var(--ink);transform:translate(-3px,-50%)}
+.fig{position:relative;min-height:320px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:12px var(--sans);fill:var(--gri)}
+.sw{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:600px){.sw{grid-template-columns:repeat(4,1fr)}}
+.swb{border:1px solid var(--linie);border-radius:16px;padding:8px;background:var(--bg);text-align:left;cursor:pointer;display:grid;gap:8px;font-size:14px;font-weight:500}
+.swb[aria-checked=true]{outline:2px solid var(--ink)}
+.swb span{display:block;height:58px;border-radius:12px;border:1px solid rgba(0,0,0,.1)}
+.tag{display:inline-block;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:9px 8px;border-radius:12px;cursor:pointer;min-height:44px}
+.chk label:hover{background:var(--crem)}
+.chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--salvie2)}
+.chk input:checked+span{text-decoration:line-through;color:var(--gri)}
+.bar{height:6px;border-radius:9px;background:var(--crem);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--salvie)}
+.dl>div{display:grid;gap:4px;padding:16px 20px;border-top:1px solid var(--linie)}
+@media(min-width:700px){.dl>div{grid-template-columns:210px 1fr;gap:24px}}
+.dl dt{font-weight:600}
+.dl dd{margin:0}
+.evt{display:grid;grid-template-columns:110px 1fr;gap:12px;border:1px solid var(--linie);border-radius:16px;padding:14px 16px}
+.evt.trecut{opacity:.55}
+.prev{margin-top:10px;font-size:13px;color:var(--gri)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <a class="logo" href="#acasa"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--salvie3)"/><path d="M8 17.5c0-4.4 3.6-8 8-8s8 3.6 8 8" fill="none" stroke="var(--salvie2)" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="18.5" r="3.2" fill="var(--salvie)"/></svg><span>Acasă cu nou-născutul</span></a>
+    <nav class="nav" aria-label="Navigare principală">
+      <a href="#teme">Teme</a><a href="#ghid">Zi cu zi</a><a href="#instrumente">Instrumente</a><a href="#calendar">Calendar</a><a href="#intrebari">Întrebări</a><a href="#despre">Despre</a>
+    </nav>
+    <a class="alarm-btn" href="#semne-de-alarma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 18v-6a5 5 0 0 1 10 0v6M5 21h14M12 3v1M4.2 7.2l.8.8M19.8 7.2l-.8.8"/></svg><span class="al-l">Semne de alarmă</span><span class="al-s">Alarmă</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr">Meniu</span></button>
+  </div>
+  <nav class="mob" id="mob" aria-label="Meniu">
+    <a href="#teme">Teme medicale</a><a href="#ghid">Ghid zi cu zi</a><a href="#instrumente">Instrumente</a><a href="#calendar">Calendarul controalelor</a><a href="#intrebari">Întrebări frecvente</a><a href="#cauta">Căutare</a><a href="#despre">Despre și autori</a><a href="#confidentialitate">Confidențialitate</a>
+  </nav>
+</header>
+<main id="app"><div class="w" style="padding-top:40px"><h1>Acasă cu nou-născutul</h1><p class="lead">Se încarcă…</p></div></main>
+<footer><div class="w">
+  <div><p style="font-family:var(--serif);font-size:19px">Acasă cu nou-născutul</p><p class="sm muted" style="margin-top:8px">Gratuit, fără cont și fără reclame. Informațiile au rol educațional și nu înlocuiesc consultul medical.</p></div>
+  <div class="sm"><a href="#semne-de-alarma" style="color:var(--alarma);font-weight:600">Semne de alarmă</a><a href="#despre">Despre, autori și evaluare medicală</a><a href="#confidentialitate">Confidențialitate</a><a href="#intrebari">Întrebări frecvente</a></div>
+  <div class="sm muted"><p>În caz de urgență sunați la <b style="color:var(--ink)">112</b>.</p><p class="prev">Previzualizare generată din fișierele de conținut ale proiectului. Toate materialele sunt ciorne neevaluate medical.</p></div>
+</div></footer>
+<nav class="sos" aria-label="Urgență"><a class="s1" href="#semne-de-alarma">Semne de alarmă</a><a class="s2" href="tel:112">Sună la 112</a></nav>
+<script>
+{
+/*__DATE__*/
+/*__LOGICA__*/
+
+const $ = (s, r = document) => r.querySelector(s);
+const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const app = $('#app');
+
+/* stocare locală, numai pe acest dispozitiv */
+const P = 'acasa:';
+const L = {
+  get(k, d) { try { const v = localStorage.getItem(P + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(P + k, JSON.stringify(v)); } catch {} },
+  clear() { try { const ks = Object.keys(localStorage).filter((x) => x.startsWith(P)); ks.forEach((x) => localStorage.removeItem(x)); return ks.length; } catch { return 0; } },
+};
+
+/* pictograme (contur, stil Lucide) */
+const IC = {
+  house: '<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/>',
+  'heart-handshake': '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/><path d="M12 5 9 8a2 2 0 0 0 3 3l2-2 3 3"/>',
+  milk: '<path d="M8 2h8M9 2v3.5a4 4 0 0 1-1 2.6L7 9.5V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9.5l-1-1.4a4 4 0 0 1-1-2.6V2"/><path d="M7 15a6 6 0 0 0 5 0 6 6 0 0 1 5 0"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  bath: '<path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-2.5 1V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M2 12h20M7 19v2M17 19v2"/>',
+  droplets: '<path d="M7 16.3c2.2 0 4-1.8 4-4 0-1.2-.6-2.3-1.8-3.3S7.2 6.7 7 5.3c-.2 1.4-1 2.7-2.2 3.7S3 11.1 3 12.3c0 2.2 1.8 4 4 4Z"/><path d="M12.6 6.6A11 11 0 0 0 14 3c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a7 7 0 0 1-12.4 4.4"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
+  'trending-up': '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+  pill: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"/>',
+  'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  baby: '<path d="M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>',
+  'audio-waveform': '<path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2"/>',
+  siren: '<path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2zM21 12h1M18.5 4.5 18 5M2 12h1M12 2v1M4.9 4.9l.7.7M12 12v6"/>',
+  'life-buoy': '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.9 4.9 4.3 4.3M14.8 9.2l4.3-4.3M14.8 14.8l4.3 4.3M9.2 14.8l-4.3 4.3"/>',
+  sprout: '<path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8zM14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+  'flower-2': '<path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"/><circle cx="12" cy="8" r="2"/><path d="M12 10v12M12 22c4.2 0 7-1.7 7-5-4.2 0-7 1.7-7 5ZM12 22c-4.2 0-7-1.7-7-5 4.2 0 7 1.7 7 5Z"/>',
+};
+const svg = (n, w = 22) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || IC.house}</svg>`;
+const SX_IC = {
+  normal: '<path d="M22 11v1a10 10 0 1 1-5.9-9.1"/><path d="m9 11 3 3L22 4"/>',
+  actiune: '<path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.8-2.8l-4.2 3.9"/>',
+  evitat: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+  medic: '<path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
+  urgent: '<path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4M12 17h.01"/>',
+  apel112: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+};
+
+const ART = Object.fromEntries(DATE.articole.map((a) => [a.antet.slug, a]));
+const ILU = `<svg class="ilu" viewBox="0 0 420 320" role="img" aria-label="Nou-născut dormind pe spate, într-un pătuț gol"><defs><linearGradient id="sa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg)"/><stop offset="1" stop-color="var(--crem2)"/></linearGradient><linearGradient id="pa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--salvie3)"/><stop offset="1" stop-color="color-mix(in srgb,var(--salvie) 38%,var(--salvie3))"/></linearGradient></defs><rect x="38" y="34" width="344" height="252" rx="26" fill="url(#sa)" stroke="var(--linie)" stroke-width="2"/><ellipse cx="214" cy="178" rx="120" ry="70" fill="var(--ink)" opacity=".05"/><path d="M150 140c0-30 28-48 62-48h34c38 0 70 26 70 74s-32 74-70 74h-34c-34 0-62-18-62-48z" fill="url(#pa)" stroke="var(--salvie)" stroke-width="2"/><path d="M188 104c18 20 18 104 0 124" fill="none" stroke="var(--salvie)" stroke-width="1.6" opacity=".7"/><path d="M230 98c26 30 26 106 0 136" fill="none" stroke="var(--salvie)" stroke-width="1.2" opacity=".45"/><circle cx="128" cy="166" r="44" fill="#f4dfcf" stroke="#d9bba5" stroke-width="2"/><path d="M100 140c10-16 34-22 52-12" fill="none" stroke="#c9a48a" stroke-width="2" stroke-linecap="round"/><path d="M112 160q6 5 12 0M112 178q6 5 12 0" fill="none" stroke="#8c6a55" stroke-width="2" stroke-linecap="round"/><circle cx="142" cy="152" r="5" fill="#eec3ae" opacity=".7"/><circle cx="142" cy="184" r="5" fill="#eec3ae" opacity=".7"/><path d="M70 120a64 64 0 0 0 0 92" fill="none" stroke="var(--salvie)" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M54 106a84 84 0 0 0 0 120" fill="none" stroke="var(--salvie)" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round" opacity=".6"/></svg>`;
+const LUPA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>';
+const formCauta = (v = '') => `<form class="cauta" role="search" data-cauta><div class="in">${LUPA}<label for="q" class="sr">Caută în conținutul medical</label><input id="q" name="q" type="search" value="${e(v)}" placeholder="De exemplu: icter, bont ombilical, colici"></div><button class="btn">Caută</button></form>`;
+
+function dataRo(iso) {
+  if (!iso) return '–';
+  const d = parseData(iso);
+  return d ? d.toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : iso;
+}
+
+/* ---------------- pagini ---------------- */
+const INSTR = [
+  ['varsta', 'Vârsta copilului și vârsta corectată', 'Ziua de viață, săptămâni, luni și, la prematuri, vârsta corectată.'],
+  ['pierdere', 'Pierderea ponderală procentuală', 'Procentul pierdut față de greutatea de la naștere, cu repere orientative.'],
+  ['jurnal', 'Jurnalul meselor, alăptării și scutecelor', 'Sân stâng/drept, biberon, scutece ude și scaune, cu reperul zilei de viață.'],
+  ['greutate', 'Jurnalul greutății și curbe OMS', 'Cântăririle pe curbele de creștere OMS, 0–13 săptămâni.'],
+  ['calendar', 'Calendarul consultațiilor și vaccinurilor', 'Datele orientative, calculate din data nașterii.'],
+  ['culori', 'Ghidul culorilor scaunului', 'Ce culori sunt normale și care necesită medic. Fără analiză de fotografii.'],
+  ['checklisturi', 'Checklisturi', 'Pregătirea locuinței, externarea și prima săptămână acasă.'],
+];
+
+function acasa() {
+  const teme = DATE.articole.filter((a) => a.antet.slug !== 'semne-de-alarma');
+  const faq = ['alaptarea', 'somnul', 'urina-si-scaunele', 'icterul-neonatal', 'plansul-colicile-refluxul', 'vaccinare-si-screening'].map((s) => ({ s, q: ART[s].faq[0] }));
+  return `
+  <section class="hero"><div class="w">
+    <div><h1>Acasă cu nou-născutul</h1>
+      <p class="lead">Informații medicale clare, bazate pe dovezi, pentru primele 28 de zile acasă și până la 3 luni.</p>
+      ${formCauta()}
+      <p class="sm muted" style="margin-top:14px">Gratuit, fără cont, fără reclame. Nu înlocuiește consultul medical.</p></div>
+    ${ILU}
+  </div></section>
+  <div class="w">
+    <section class="alarma" aria-labelledby="al-t">
+      <div><h2 id="al-t">${svg('siren', 24)} Sunați imediat la 112</h2><ul>
+        <li>Nu respiră sau are pauze de respirație de 20 de secunde sau mai mult</li><li>Buze sau față vinete</li><li>Respirație foarte grea, cu tiraj sau geamăt</li><li>Convulsii sau nu poate fi trezit</li><li>Vărsături verzi</li></ul></div>
+      <div class="u"><h3>Mergeți la medic în aceeași zi</h3><ul>
+        <li>Temperatură de cel puțin 38°C sub vârsta de 3 luni</li><li>Refuză mesele, foarte puține scutece ude</li><li>Icter accentuat sau scaune albe-gri</li></ul></div>
+      <div class="act"><a class="b112" href="tel:112">112</a><a class="blist" href="#semne-de-alarma">Lista completă →</a></div>
+    </section>
+    <section class="sec" id="teme-sec"><h2>Teme medicale</h2><p class="muted">Fiecare temă explică ce este normal, ce puteți face, ce trebuie evitat și când este nevoie de medic.</p>
+      <ul class="grid3">${teme.map((a) => `<li><a class="card" href="#${a.antet.slug}"><span class="ic">${svg(a.antet.pictograma)}</span><span><b>${e(a.antet.titlu)}</b><span class="d">${e(a.antet.rezumat)}</span></span></a></li>`).join('')}</ul></section>
+    <section class="sec"><div class="banda"><h2>Primele zile acasă, zi cu zi</h2><p class="muted" style="margin-top:8px;max-width:62ch">Alegeți vârsta copilului pentru informații despre alimentație, scutece, somn, dezvoltare și controale. Fiecare copil are ritmul lui.</p>
+      <div class="chips">${DATE.ghid.perioade.map((p) => `<a class="chip" href="#ghid" data-perioada="${p.id}">${e(p.eticheta)}</a>`).join('')}</div></div></section>
+    <section class="sec"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px"><h2>Instrumente</h2><a href="#instrumente" style="font-weight:600;color:var(--salvie2)">Toate instrumentele →</a></div>
+      <p class="muted" style="margin-top:8px">Datele introduse rămân doar pe telefonul dumneavoastră. Instrumentele nu pun diagnostice și nu recomandă tratamente.</p>
+      <ul class="grid3">${INSTR.slice(0, 6).map(([id, t]) => `<li><a class="card" style="align-items:center;padding:16px 18px" href="#instrument-${id}"><b style="font-family:var(--sans);font-size:16px">${e(t)}</b></a></li>`).join('')}</ul></section>
+    <section class="sec"><div class="two"><div><h2>Calendarul controalelor</h2><p class="muted" style="margin-top:8px">Consultațiile medicului de familie, vaccinurile și screeningurile din primele luni, orientativ.</p><a class="btn" style="margin-top:16px;background:var(--ink);color:var(--bg)" href="#calendar">Calendarul meu</a></div>
+      <ol class="tl">${DATE.calendar.evenimente.slice(0, 7).map((x) => `<li><p class="sm" style="font-weight:600;color:var(--salvie2)">${x.zi === 0 ? 'La naștere' : x.zi < 60 ? 'Ziua ' + x.zi : Math.round(x.zi / 30.4) + ' luni'}</p><p style="font-weight:500">${e(x.eticheta)}</p></li>`).join('')}</ol></div></section>
+    <section class="sec"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px"><h2>Întrebări frecvente</h2><a href="#intrebari" style="font-weight:600;color:var(--salvie2)">Toate întrebările →</a></div>
+      <div class="faqg">${faq.map(({ s, q }) => `<details><summary>${e(q.q)}</summary><div class="pm">${q.html}</div><a class="sm" style="font-weight:600;color:var(--salvie2)" href="#${s}">${e(ART[s].antet.titlu)} →</a></details>`).join('')}</div></section>
+    <section class="sec"><div class="box two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><h2>Autori și evaluare medicală</h2><p class="muted" style="margin-top:10px">Fiecare articol este redactat, verificat cu ghidurile internaționale și naționale în vigoare și aprobat de un medic autorizat înainte de publicare. Data ultimei actualizări și evaluatorul apar la finalul fiecărui articol.</p></div>
+      <div><p class="nota n-at">Echipa medicală va fi afișată după confirmarea identității și aprobarea materialelor. În prezent, conținutul este în stadiul de ciornă.</p><a href="#despre" style="display:inline-block;margin-top:14px;font-weight:600;color:var(--salvie2)">Despre procesul editorial →</a></div></div></section>
+  </div>`;
+}
+
+function articol(a, extra = '') {
+  const { antet } = a;
+  const toc = a.sectiuni.filter((s) => s.tip !== 'rezumat');
+  const sect = a.sectiuni.map((s) => {
+    if (s.tip === 'faq') return `<section class="sn" id="s-${s.id}"><h2>${e(s.titlu)}</h2><div style="display:grid;gap:10px;margin-top:14px">${a.faq.map((q) => `<details><summary>${e(q.q)}</summary><div class="pm">${q.html}</div></details>`).join('')}</div></section>`;
+    if (SX_IC[s.tip]) return `<section class="sx t-${s.tip}" id="s-${s.id}"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SX_IC[s.tip]}</svg>${e(s.titlu)}</h2><div class="pm">${s.html}</div></section>`;
+    if (s.tip === 'rezumat') return `<section id="s-${s.id}" style="font-size:19px"><h2 class="sr">${e(s.titlu)}</h2><div class="pm">${s.html}</div></section>`;
+    return `<section class="sn" id="s-${s.id}"><h2>${e(s.titlu)}</h2><div class="pm">${s.html}</div></section>`;
+  }).join('');
+  const refs = antet.surse.map((k) => DATE.surse[k]).filter(Boolean).map((r) => `<li><b>${e(r.org)}</b><p style="margin-top:4px">${e(r.titlu)}${r.an ? ` (${r.an})` : ''}</p><a href="${e(r.url)}" target="_blank" rel="noopener">${e(r.url)}</a>${r.verificat ? '' : '<p style="color:var(--atentie);margin-top:4px">Referință de verificat de evaluatorul medical.</p>'}${r.nota ? `<p class="muted" style="margin-top:4px">${e(r.nota)}</p>` : ''}</li>`).join('');
+  return `${extra}<article class="w art">
+    <nav class="crumb" aria-label="Fir de navigare"><a href="#acasa">Acasă</a> / <a href="#teme">Teme</a></nav>
+    <header class="arth"><span class="ic">${svg(antet.pictograma)}</span><div><p class="sm muted">Modulul ${e(antet.categorie)}</p><h1 style="margin-top:4px;font-size:clamp(32px,5vw,48px);line-height:1.08">${e(antet.titlu)}</h1><p style="margin-top:12px;font-size:19px;color:var(--gri);max-width:60ch">${e(antet.rezumat)}</p></div></header>
+    <div class="nota n-at banner" role="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/></svg><p class="sm"><b>Ciornă – material neevaluat medical.</b> Acest text este în curs de redactare și nu a fost încă aprobat de un medic. Nu îl folosiți pentru decizii medicale.${antet.necesitaVerificareSpecialist ? ' Conținutul necesită verificarea unui specialist înainte de publicare.' : ''}</p></div>
+    <div class="artg"><aside class="toc"><p class="sm muted" style="font-weight:600">În acest articol</p><div class="scroll" style="margin-top:8px">${toc.map((s) => `<button class="chip" data-sari="s-${s.id}">${e(s.titlu)}</button>`).join('')}<button class="chip" data-sari="bib">Bibliografie</button></div></aside>
+    <div>${sect}
+      <section class="sn" id="bib"><h2>Bibliografie</h2><ol class="ref">${refs}</ol></section>
+      <footer class="meta" style="margin-top:36px;border:0"><p><b>Ultima actualizare:</b> ${dataRo(antet.actualizat)} · versiunea ${e(antet.versiune)}</p><p><b>Următoarea revizuire:</b> ${dataRo(antet.revizuireLa)}</p><p><b>Autor:</b> ${e(antet.autor || 'în curs de confirmare')}</p><p><b>Evaluator medical:</b> ${e(antet.evaluator || 'în așteptarea evaluării')}</p></footer>
+    </div></div></article>`;
+}
+
+function alarma() {
+  return articol(ART['semne-de-alarma'], `<div style="background:var(--alarma-bg);border-bottom:1px solid color-mix(in srgb,var(--alarma) 20%,transparent)"><div class="w" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px"><p style="margin-right:auto;font-weight:600;color:var(--alarma)">Copilul nu respiră, este vânăt sau face convulsii?</p><a class="b112" href="tel:112">Sunați la 112</a></div></div>`);
+}
+
+function ghid(idInit) {
+  const dn = L.get('data-nasterii', '');
+  let id = idInit;
+  if (!id && dn) { const v = varstaCopil(dn); if (v.ok) id = perioadaPentruZile(DATE.ghid.perioade, v.valoare.zile)?.id; }
+  id = id || DATE.ghid.perioade[0].id;
+  const p = DATE.ghid.perioade.find((x) => x.id === id);
+  const R = [['alimentatie', 'Alimentație'], ['scutece', 'Scutece'], ['somn', 'Somn'], ['dezvoltare', 'Dezvoltare'], ['controale', 'Controale medicale']];
+  return `<div class="w art"><h1>Ghid zi cu zi</h1><p class="muted" style="margin-top:12px;font-size:19px;max-width:60ch">${e(DATE.ghid.nota)}</p>
+    <label class="f" style="max-width:320px;margin-top:22px">Data nașterii (opțional)<input class="inp" type="date" id="dn-ghid" value="${e(dn)}"><span class="xs muted" style="font-weight:400">Selectează automat perioada. Se păstrează doar pe acest dispozitiv.</span></label>
+    <div class="scroll" role="tablist" aria-label="Vârsta copilului" style="margin-top:20px">${DATE.ghid.perioade.map((x) => `<button class="chip" role="tab" aria-selected="${x.id === id}" data-perioada="${x.id}">${e(x.eticheta)}</button>`).join('')}</div>
+    <section class="box" style="padding:0;margin-top:14px" role="tabpanel"><h2 style="padding:18px 20px">${e(p.eticheta)}</h2><dl class="dl" style="margin:0">${R.map(([k, t]) => `<div><dt>${t}</dt><dd>${e(p[k])}</dd></div>`).join('')}</dl>
+    <div style="border-top:1px solid var(--linie);padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px"><span class="sm muted">Citiți mai mult:</span>${p.articole.map((s) => `<a class="sm" style="font-weight:600;color:var(--salvie2)" href="#${s}">${e(ART[s].antet.titlu)}</a>`).join('')}</div></section></div>`;
+}
+
+function instrumente() {
+  return `<div class="w art"><h1>Instrumente</h1><p class="muted" style="margin-top:12px;font-size:19px;max-width:62ch">Datele introduse se păstrează doar pe dispozitivul dumneavoastră. Instrumentele sunt orientative: nu pun diagnostice, nu calculează doze și nu recomandă tratamente.</p>
+  <ul class="grid3">${INSTR.map(([id, t, d]) => `<li><a class="card" style="flex-direction:column;gap:4px" href="#instrument-${id}"><b>${e(t)}</b><span class="d" style="-webkit-line-clamp:3">${e(d)}</span></a></li>`).join('')}</ul></div>`;
+}
+
+const NOTA_LOCALA = '<p class="nota n-in xs muted">Datele rămân doar în acest browser, pe acest dispozitiv. Nu sunt trimise nicăieri. Pe un dispozitiv folosit în comun, ștergeți-le după utilizare (pagina Confidențialitate).</p>';
+const NOTA_ND = '<p class="xs muted">Rezultatul este orientativ și nu înlocuiește evaluarea medicală. Dacă observați un semn de alarmă, nu așteptați rezultatul unui instrument: sunați la 112 sau mergeți la medic.</p>';
+const cadru = (id, corp) => { const i = INSTR.find((x) => x[0] === id); return `<div class="w art"><nav class="crumb"><a href="#instrumente">Instrumente</a></nav><h1 style="margin-top:8px;font-size:clamp(30px,5vw,44px)">${e(i[1])}</h1><p class="muted" style="margin-top:8px">${e(i[2])}</p>${corp}</div>`; };
+
+const T = {
+  varsta() {
+    return cadru('varsta', `<div class="tool"><div class="panel"><label class="f">Data nașterii<input class="inp" type="date" id="v-dn" value="${e(L.get('data-nasterii', ''))}"></label>
+      <fieldset style="border:0;padding:0;margin:0;display:grid;gap:6px"><legend style="font-weight:500">Vârsta gestațională la naștere (pentru prematuri)</legend><div class="row2"><label class="f sm muted">săptămâni<input class="inp" type="number" inputmode="numeric" id="v-s" min="22" max="42" placeholder="ex. 32" value="${e(L.get('vg-saptamani', ''))}"></label><label class="f sm muted">zile<input class="inp" type="number" inputmode="numeric" id="v-z" min="0" max="6" value="0"></label></div></fieldset>${NOTA_LOCALA}</div>
+      <div id="v-out" aria-live="polite" style="display:grid;gap:14px;align-content:start"></div></div>`);
+  },
+  pierdere() {
+    return cadru('pierdere', `<div class="tool"><div class="panel"><label class="f">Greutatea la naștere (grame)<input class="inp" type="number" inputmode="numeric" id="p-n" placeholder="ex. 3450" value="${e(L.get('greutate-nastere', '3450'))}"></label><label class="f">Greutatea actuală (grame)<input class="inp" type="number" inputmode="numeric" id="p-a" placeholder="ex. 3200" value="3210"></label><p class="xs muted">Exemplu precompletat; înlocuiți cu valorile copilului.</p>${NOTA_ND}</div><div id="p-out" aria-live="polite" style="display:grid;gap:14px;align-content:start"></div></div>`);
+  },
+  jurnal() {
+    return cadru('jurnal', `<div style="display:grid;gap:20px;margin-top:24px"><div class="kpi" id="j-kpi" aria-live="polite"></div><div class="panel"><h2 style="font-size:22px">Adaugă acum</h2><div class="row2"><label class="f sm muted">Durata alăptării (min, opțional)<input class="inp" id="j-d" type="number" inputmode="numeric"></label><label class="f sm muted">Biberon (ml, opțional)<input class="inp" id="j-ml" type="number" inputmode="numeric"></label></div>
+      <div class="tbtns">${Object.entries(JT).map(([k, t]) => `<button class="tb" data-j="${k}">${t}</button>`).join('')}</div><div id="j-undo"></div></div><section><h2 style="font-size:22px">Istoric</h2><div id="j-ist" style="display:grid;gap:12px;margin-top:10px"></div></section>${NOTA_LOCALA}${NOTA_ND}</div>`);
+  },
+  greutate() {
+    return cadru('greutate', `${DATE.oms.verificat ? '' : '<p class="nota n-at sm" style="margin-top:20px">Curbele folosesc valorile OMS transcrise din tabelele oficiale (0–13 săptămâni). Înainte de publicare, un medic trebuie să confirme concordanța cu fișierul original OMS.</p>'}
+      <div class="tool"><div class="panel"><label class="f">Data nașterii<input class="inp" type="date" id="g-dn" value="${e(L.get('data-nasterii', ''))}"></label>
+      <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:500">Curbe OMS pentru</legend><div class="row2" style="margin-top:6px">${[['fete', 'Fete'], ['baieti', 'Băieți']].map(([v, t]) => `<label class="btn2" style="justify-content:center"><input type="radio" name="sex" value="${v}" ${L.get('sex', 'fete') === v ? 'checked' : ''}> ${t}</label>`).join('')}</div></fieldset>
+      <label class="f">Data cântăririi<input class="inp" type="date" id="g-d"></label><label class="f">Greutatea (grame)<input class="inp" type="number" inputmode="numeric" id="g-g"></label><button class="btn" id="g-add">Adaugă cântărirea</button><p id="g-err" role="alert" style="color:var(--alarma)"></p>${NOTA_LOCALA}</div>
+      <div class="panel"><h2 style="font-size:22px">Greutatea pe curbele OMS (0–13 săptămâni)</h2><p class="xs muted">Liniile: percentilele 3, 15, 50, 85, 97. Interpretarea aparține medicului.</p><div class="fig" id="g-fig"><svg></svg></div><div id="g-tab"></div></div></div>`);
+  },
+  calendar() {
+    return cadru('calendar', `<div class="tool"><div class="panel"><label class="f">Data nașterii<input class="inp" type="date" id="c-dn" value="${e(L.get('data-nasterii', ''))}"></label><p class="xs muted">${e(DATE.calendar.nota)}</p>${NOTA_LOCALA}</div><div id="c-out" style="display:grid;gap:10px;align-content:start"></div></div>`);
+  },
+  culori() {
+    return cadru('culori', `<div class="tool" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"><div><p class="sm muted">${e(DATE.culori.nota)}</p><div class="sw" role="radiogroup" aria-label="Culoarea scaunului" style="margin-top:14px">${DATE.culori.culori.map((c, i) => `<button class="swb" role="radio" aria-checked="${i === 0}" data-cul="${c.id}"><span style="background:${c.hex}"></span>${e(c.nume)}</button>`).join('')}</div></div><div class="box" id="cul-out" aria-live="polite"></div></div>`);
+  },
+  checklisturi() {
+    return cadru('checklisturi', `<div style="display:grid;gap:18px;margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">${DATE.liste.map((l) => `<section class="box chk" data-lista="${l.id}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap"><h2 style="font-size:24px">${e(l.titlu)}</h2><p class="muted num" data-cnt></p></div><p class="muted sm" style="margin-top:4px">${e(l.descriere)}</p><div class="bar"><i data-bar></i></div><div style="margin-top:10px">${l.elemente.map((x, i) => `<label><input type="checkbox" data-i="${i}"><span>${e(x)}</span></label>`).join('')}</div></section>`).join('')}</div><div style="margin-top:16px">${NOTA_LOCALA}</div>`);
+  },
+};
+const JT = { 'san-stang': 'Sân stâng', 'san-drept': 'Sân drept', 'biberon-lapte-matern': 'Biberon – lapte matern', 'biberon-formula': 'Biberon – formulă', 'scutec-ud': 'Scutec ud', scaun: 'Scaun' };
+
+function intrebari() {
+  const g = DATE.articole.filter((a) => a.faq.length);
+  return `<div class="w art" style="max-width:900px"><h1>Întrebări frecvente</h1><div class="chips">${g.map((a) => `<button class="chip" data-sari="q-${a.antet.slug}" style="min-height:38px">${e(a.antet.titlu)}</button>`).join('')}</div>
+  ${g.map((a) => `<section class="sn" id="q-${a.antet.slug}"><h2><a href="#${a.antet.slug}" style="text-decoration:none">${e(a.antet.titlu)}</a></h2><div style="display:grid;gap:10px;margin-top:14px">${a.faq.map((q) => `<details><summary>${e(q.q)}</summary><div class="pm">${q.html}</div></details>`).join('')}</div></section>`).join('')}</div>`;
+}
+
+let ultimaCautare = '';
+function cautaPagina() {
+  const r = ultimaCautare ? cauta(DATE.index, ultimaCautare) : [];
+  return `<div class="w art" style="max-width:820px"><h1>Căutare</h1>${formCauta(ultimaCautare)}
+  ${ultimaCautare ? `<p class="muted" role="status" style="margin-top:14px">${r.length ? `${r.length} rezultate pentru „${e(ultimaCautare)}”` : `Niciun rezultat pentru „${e(ultimaCautare)}”. Încercați un cuvânt mai simplu.`}</p>` : ''}
+  <ul style="list-style:none;padding:0;display:grid;gap:10px;margin-top:14px">${r.map((x) => `<li><a class="card" style="display:block" href="#${x.slug}" data-ancora="${e(x.ancora)}"><span class="sm muted">${e(x.titluArticol)}</span><b style="margin-top:2px">${e(x.titlu)}</b><span class="sm muted" style="display:block;margin-top:4px">${e(x.fragment)}</span></a></li>`).join('')}</ul>
+  <p class="nota n-al" style="margin-top:28px">Căutați un simptom grav? Consultați <a href="#semne-de-alarma" style="font-weight:600">semnele de alarmă</a> sau sunați la 112.</p></div>`;
+}
+
+function despre() {
+  return `<div class="w art" style="max-width:820px"><h1>Despre platformă</h1><div class="pm" style="margin-top:16px">
+  <p><strong>Acasă cu nou-născutul</strong> oferă părinților informații medicale despre îngrijirea nou-născutului acasă, în primele 28 de zile și până la vârsta de 3 luni. Platforma este gratuită, nu necesită cont și nu conține reclame.</p>
+  <h3>Surse</h3><p>Conținutul se bazează pe ghidurile OMS, AAP, NICE, CDC, UNICEF, ESPGHAN, Academy of Breastfeeding Medicine, European Resuscitation Council, pe reglementările Ministerului Sănătății și ale INSP și pe ghidurile naționale de neonatologie. Acolo unde recomandările diferă, articolele o spun explicit.</p>
+  <h3>Procesul editorial</h3><ol><li><strong>Ciornă</strong>: textul este redactat și nu este folosit pentru decizii medicale.</li><li><strong>În evaluare</strong>: un medic verifică acuratețea, referințele și limbajul.</li><li><strong>Aprobat</strong>: medicul a aprobat materialul, cu nume și dată.</li><li><strong>Publicat</strong>: materialul este vizibil public, cu evaluatorul și data revizuirii.</li><li><strong>Arhivat</strong>: materialul nu mai este afișat.</li></ol>
+  <p>Niciun articol nu poate fi publicat fără aprobarea unui medic autorizat. Fiecare articol are o dată de revizuire.</p>
+  <h3>Echipa medicală</h3><p>Numele autorilor și ale evaluatorilor vor fi afișate după confirmarea identității și aprobarea materialelor.</p>
+  <h3>Limitări</h3><p>Informațiile au rol educațional și nu înlocuiesc consultul medical. Instrumentele interactive nu pun diagnostice, nu calculează doze și nu recomandă tratamente. Recomandările primite de la medicul copilului au întotdeauna prioritate.</p></div></div>`;
+}
+
+function confidentialitate() {
+  return `<div class="w art" style="max-width:820px"><h1>Confidențialitate</h1><div class="pm" style="margin-top:16px"><ul>
+  <li>Nu aveți nevoie de cont. Nu folosim cookie-uri de urmărire, reclame sau instrumente de analiză a traficului.</li>
+  <li>Datele introduse în instrumente se păstrează <strong>doar în browserul acestui dispozitiv</strong> și nu sunt trimise către server.</li>
+  <li>Oricine are acces la acest dispozitiv poate vedea datele. Pe un telefon folosit în comun, ștergeți datele după utilizare.</li>
+  <li>Platforma nu stochează date despre pacienți.</li></ul></div>
+  <h2 style="margin-top:28px">Ștergerea datelor</h2><div id="del" style="margin-top:14px"><button class="btn2" style="color:var(--alarma);border-color:color-mix(in srgb,var(--alarma) 40%,transparent)" data-del="1">Șterge toate datele mele de pe acest dispozitiv</button></div></div>`;
+}
+
+/* ---------------- logica instrumentelor ---------------- */
+function legaVarsta() {
+  const out = $('#v-out');
+  const run = () => {
+    const dn = $('#v-dn').value, s = $('#v-s').value, z = $('#v-z').value;
+    L.set('data-nasterii', dn); L.set('vg-saptamani', s);
+    if (!dn) { out.innerHTML = '<p class="nota n-in">Introduceți data nașterii pentru a vedea vârsta copilului.</p>'; return; }
+    const v = varstaCopil(dn);
+    if (!v.ok) { out.innerHTML = `<p class="nota n-at">${e(v.eroare)}</p>`; return; }
+    let h = `<div class="panel"><p class="muted">Vârsta copilului</p><p class="big">${e(v.valoare.text)}</p><p class="muted">Ziua de viață: <b style="color:var(--ink)">${v.valoare.ziuaDeViata}</b> · ${v.valoare.zile} zile de la naștere</p></div>`;
+    if (s) {
+      const c = varstaCorectata(dn, Number(s), Number(z));
+      if (!c.ok) h += `<p class="nota n-at">${e(c.eroare)}</p>`;
+      else if (!c.valoare.seAplica) h += '<div class="panel"><p>Copilul s-a născut la termen (37 de săptămâni sau mai mult), deci vârsta corectată nu se folosește.</p></div>';
+      else h += `<div class="panel"><p class="muted">Vârsta corectată</p><p style="font-family:var(--serif);font-size:clamp(28px,5vw,42px);line-height:1.1;font-weight:600">${e(c.valoare.textCorectata)}</p><p class="muted">Vârsta postmenstruală: ${e(c.valoare.textPostmenstruala)}.</p><p class="sm muted">Dezvoltarea și creșterea se evaluează după vârsta corectată, de obicei până la 2 ani. Vaccinurile se fac, de regulă, după vârsta de la naștere.</p></div>`;
+    }
+    out.innerHTML = h;
+  };
+  ['#v-dn', '#v-s', '#v-z'].forEach((s) => $(s).addEventListener('input', run));
+  run();
+}
+
+function legaPierdere() {
+  const out = $('#p-out');
+  const run = () => {
+    const n = $('#p-n').value, a = $('#p-a').value;
+    L.set('greutate-nastere', n);
+    const dn = L.get('data-nasterii', '');
+    const v = dn ? varstaCopil(dn) : null;
+    if (!n || !a) { out.innerHTML = '<p class="nota n-in">Introduceți cele două greutăți.</p>'; return; }
+    const r = pierderePonderala(Number(n), Number(a), v && v.ok ? v.valoare.ziuaDeViata : undefined);
+    if (!r.ok) { out.innerHTML = `<p class="nota n-at">${e(r.eroare)}</p>`; return; }
+    const x = r.valoare;
+    const cls = { castig: 'n-ok', 'pana-la-7': 'n-ok', 'intre-7-si-10': 'n-at', 'peste-10': 'n-al' }[x.categorie];
+    const poz = Math.min(Math.max(x.procentPierdere, 0), 15) / 15 * 100;
+    out.innerHTML = `<div class="panel"><p class="muted">${x.procentPierdere > 0 ? 'Pierdere față de naștere' : 'Câștig față de naștere'}</p><p class="big num">${numarRo(Math.abs(x.procentPierdere))}%</p><p class="muted num">${Math.abs(x.diferentaGrame)} g</p>
+      <div aria-hidden="true" style="margin-top:8px"><div class="scala"><i style="left:${poz}%"></i></div><div class="xs muted" style="display:flex;justify-content:space-between;margin-top:4px"><span>0%</span><span>7%</span><span>10%</span><span>15%</span></div></div></div>
+      <div class="nota ${cls}" role="status"><p style="font-weight:600">${e(x.mesaj)}</p>${x.avertizari.map((w) => `<p style="margin-top:4px">${e(w)}</p>`).join('')}</div>
+      <p class="sm muted">Repere: majoritatea nou-născuților pierd până la 7–8% în primele zile și recuperează greutatea până la 10–14 zile. Vedeți <a href="#greutatea-si-dezvoltarea">Greutatea și dezvoltarea</a>.</p>`;
+  };
+  ['#p-n', '#p-a'].forEach((s) => $(s).addEventListener('input', run));
+  run();
+}
+
+function cheieZi(iso) { const d = new Date(iso); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function legaJurnal() {
+  let lista = L.get('jurnal', null);
+  if (!lista) {
+    // exemplu pentru prima deschidere (marcat), ca instrumentul să arate cum funcționează
+    const h = (o) => new Date(Date.now() - o * 3600e3).toISOString();
+    lista = [
+      { id: 'ex1', tip: 'scutec-ud', ora: h(0.5), ex: 1 }, { id: 'ex2', tip: 'san-stang', ora: h(0.7), durataMin: 18, ex: 1 },
+      { id: 'ex3', tip: 'scaun', ora: h(2.6), ex: 1 }, { id: 'ex4', tip: 'san-drept', ora: h(2.8), durataMin: 22, ex: 1 },
+      { id: 'ex5', tip: 'scutec-ud', ora: h(3), ex: 1 }, { id: 'ex6', tip: 'san-stang', ora: h(5.5), durataMin: 15, ex: 1 },
+    ].filter((x) => cheieZi(x.ora) === cheieZi(new Date().toISOString()));
+  }
+  let sters = null;
+  const save = () => L.set('jurnal', lista);
+  const run = () => {
+    const azi = cheieZi(new Date().toISOString());
+    const deAzi = lista.filter((i) => cheieZi(i.ora) === azi);
+    const n = (t) => deAzi.filter((i) => t.includes(i.tip)).length;
+    const dn = L.get('data-nasterii', '');
+    const v = dn ? varstaCopil(dn) : null;
+    const zi = v && v.ok ? v.valoare.ziuaDeViata : null;
+    const rep = zi ? reperScutece(zi) : null;
+    $('#j-kpi').innerHTML = [['Mese azi', n(['san-stang', 'san-drept', 'biberon-lapte-matern', 'biberon-formula']), 'orientativ 8–12 sau mai multe'], ['Scutece ude azi', n(['scutec-ud']), rep ? `reper pentru ziua ${zi}: cel puțin ${rep.ude}` : 'adăugați data nașterii pentru reper'], ['Scaune azi', n(['scaun']), rep ? `${rep.descriereScaun}, cel puțin ${rep.scaune}` : '']].map(([t, v2, s]) => `<div class="panel"><p class="muted">${t}</p><p class="big num">${v2}</p><p class="xs muted">${e(s)}</p></div>`).join('');
+    const zile = {};
+    lista.forEach((i) => (zile[cheieZi(i.ora)] ||= []).push(i));
+    const ex = lista.some((i) => i.ex);
+    $('#j-ist').innerHTML = (ex ? '<p class="xs muted">Înregistrările marcate „exemplu” arată cum funcționează jurnalul; ștergeți-le oricând.</p>' : '') + (Object.keys(zile).length ? Object.entries(zile).slice(0, 14).map(([z, l]) => `<div class="panel"><h3 style="font-family:var(--sans);font-size:16px">${new Date(z + 'T12:00:00').toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long' })}</h3><ul class="lst">${l.map((i) => `<li><span class="num muted" style="width:52px">${new Date(i.ora).toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit' })}</span><span style="flex:1">${JT[i.tip]}${i.durataMin ? ` · ${i.durataMin} min` : ''}${i.ml ? ` · ${i.ml} ml` : ''}${i.ex ? ' <span class="xs muted">(exemplu)</span>' : ''}</span><button class="del" data-sterge="${i.id}" aria-label="Șterge">×</button></li>`).join('')}</ul></div>`).join('') : '<p class="muted">Nicio înregistrare încă.</p>');
+    $('#j-undo').innerHTML = sters ? '<button class="btn2" data-undo="1">Anulează ștergerea</button>' : '';
+  };
+  app.querySelectorAll('[data-j]').forEach((b) => b.addEventListener('click', () => {
+    const tip = b.dataset.j; const i = { id: Math.random().toString(36).slice(2), tip, ora: new Date().toISOString() };
+    const d = Number($('#j-d').value), ml = Number($('#j-ml').value);
+    if (tip.startsWith('san') && d > 0) i.durataMin = Math.min(d, 180);
+    if (tip.startsWith('biberon') && ml > 0) i.ml = Math.min(ml, 400);
+    lista = [i, ...lista].slice(0, 2000); $('#j-d').value = ''; $('#j-ml').value = ''; save(); run();
+  }));
+  clickRuta = (ev) => {
+    const s = ev.target.closest('[data-sterge]');
+    if (s) { sters = lista.find((x) => x.id === s.dataset.sterge); lista = lista.filter((x) => x.id !== s.dataset.sterge); save(); run(); }
+    if (ev.target.closest('[data-undo]') && sters) { lista = [sters, ...lista]; sters = null; save(); run(); }
+  };
+  run();
+}
+
+function legaGreutate() {
+  const oms = { baieti: DATE.oms.baieti, fete: DATE.oms.fete };
+  let mas = L.get('greutati', null);
+  const fig = $('#g-fig'), s = fig.querySelector('svg');
+  const draw = () => {
+    const dn = $('#g-dn').value; L.set('data-nasterii', dn);
+    const sex = app.querySelector('input[name=sex]:checked').value; L.set('sex', sex);
+    const n = parseData(dn);
+    if (!mas && n) {
+      // exemplu marcat la prima deschidere
+      mas = [[0, 3450], [3, 3260], [10, 3470], [21, 3990], [35, 4620]].filter(([z]) => z <= diferentaZile(n, azUTC())).map(([z, g], k) => ({ id: 'ex' + k, data: adaugaZile(n, z).toISOString().slice(0, 10), grame: g, ex: 1 }));
+    }
+    const lista = mas || [];
+    const W = s.clientWidth, H = s.clientHeight, m = { l: 46, r: 14, t: 14, b: 34 };
+    const x = (w) => m.l + (w / 13) * (W - m.l - m.r), y = (kg) => H - m.b - ((kg - 2) / 7) * (H - m.t - m.b);
+    const c = curbePercentile(oms, sex);
+    const lin = (k, op, sw) => `<path d="${c.map((p, i) => `${i ? 'L' : 'M'}${x(p.saptamana).toFixed(1)},${y(p[k]).toFixed(1)}`).join('')}" fill="none" stroke="${k === 'p50' ? 'var(--salvie2)' : 'var(--salvie)'}" stroke-opacity="${op}" stroke-width="${sw}"/>`;
+    let g = '';
+    for (let k = 2; k <= 9; k++) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(k)}" y2="${y(k)}" stroke="var(--linie)"/><text x="${m.l - 8}" y="${y(k) + 4}" text-anchor="end">${k} kg</text>`;
+    for (let w = 0; w <= 13; w += W < 520 ? 4 : 2) g += `<text x="${x(w)}" y="${H - 12}" text-anchor="middle">${w}</text>`;
+    g += `<text x="${W - m.r}" y="${H - 12}" text-anchor="end">săpt.</text>`;
+    g += lin('p97', 0.4, 1.4) + lin('p85', 0.7, 1.4) + lin('p50', 1, 2.4) + lin('p15', 0.7, 1.4) + lin('p3', 0.4, 1.4);
+    const last = c[c.length - 1];
+    if (W >= 420) ['p97', 'p50', 'p3'].forEach((k) => (g += `<text x="${x(13) - 4}" y="${y(last[k]) - 6}" text-anchor="end">P${k.slice(1)}</text>`));
+    const pts = n ? lista.map((mm) => ({ ...mm, z: diferentaZile(n, parseData(mm.data)) })).filter((p) => p.z >= 0).sort((a, b) => a.z - b.z) : [];
+    const vis = pts.filter((p) => p.z <= 91);
+    if (vis.length > 1) g += `<path d="${vis.map((p, i) => `${i ? 'L' : 'M'}${x(p.z / 7)},${y(p.grame / 1000)}`).join('')}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 4"/>`;
+    vis.forEach((p) => (g += `<circle cx="${x(p.z / 7)}" cy="${y(p.grame / 1000)}" r="5.5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`));
+    s.innerHTML = g;
+    $('#g-tab').innerHTML = !n ? '<p class="sm muted">Introduceți data nașterii pentru a plasa cântăririle pe grafic.</p>' : pts.length ? `<div class="tabel"><table class="stack"><thead><tr><th>Data</th><th>Vârsta</th><th style="text-align:right">Greutate</th><th style="text-align:right">Percentilă OMS</th><th></th></tr></thead><tbody>${pts.map((p) => { const pz = pozitieGreutate(oms, sex, p.z, p.grame / 1000); return `<tr><td data-l="Data" class="nw">${p.data.split('-').reverse().join('.')}${p.ex ? ' <span class="xs muted">(exemplu)</span>' : ''}</td><td data-l="Vârsta" class="nw">${p.z} zile</td><td data-l="Greutate" class="num nw" style="text-align:right">${p.grame} g</td><td data-l="Percentilă" class="num" style="text-align:right">${pz ? 'P' + numarRo(pz.percentila, 0) : 'peste 13 săpt.'}</td><td><button class="del" data-gs="${p.id}" aria-label="Șterge">×</button></td></tr>`; }).join('')}</tbody></table></div>` : '';
+  };
+  roGrafic = new ResizeObserver(draw); roGrafic.observe(fig);
+  $('#g-dn').addEventListener('input', () => { if (mas && mas.every((x) => x.ex)) mas = null; draw(); });
+  app.querySelectorAll('input[name=sex]').forEach((r) => r.addEventListener('change', draw));
+  $('#g-add').addEventListener('click', () => {
+    const d = $('#g-d').value, gr = Number($('#g-g').value), err = $('#g-err'); err.textContent = '';
+    if (!parseData(d)) return (err.textContent = 'Alegeți data cântăririi.');
+    if (!(gr >= 400 && gr <= 9000)) return (err.textContent = 'Greutatea trebuie să fie în grame, între 400 și 9000.');
+    mas = [...(mas || []).filter((x) => !x.ex), { id: Math.random().toString(36).slice(2), data: d, grame: gr }]; L.set('greutati', mas); $('#g-g').value = ''; draw();
+  });
+  clickRuta = (ev) => { const b = ev.target.closest('[data-gs]'); if (b) { mas = (mas || []).filter((x) => x.id !== b.dataset.gs); L.set('greutati', mas); draw(); } };
+}
+
+function legaCalendar() {
+  const run = () => {
+    const dn = $('#c-dn').value; L.set('data-nasterii', dn);
+    const out = $('#c-out');
+    if (!dn) { out.innerHTML = '<p class="nota n-in">Introduceți data nașterii pentru a vedea datele orientative.</p>'; return; }
+    const r = calendarPersonal(dn, DATE.calendar.evenimente);
+    if (!r.ok) { out.innerHTML = `<p class="nota n-at">${e(r.eroare)}</p>`; return; }
+    const ET = { vaccin: ['Vaccin', 'n-ok'], control: ['Control', 'n-in'], screening: ['Screening', 'n-in'], atentie: ['De verificat', 'n-at'], administrativ: ['Acte', 'n-in'], optional: ['Opțional', 'n-in'] };
+    out.innerHTML = `<ol style="list-style:none;padding:0;margin:0;display:grid;gap:8px">${r.valoare.map((x) => `<li class="evt ${x.stare}"><div><p class="num nw" style="font-weight:600">${e(x.dataText)}</p>${x.stare === 'curand' ? '<p class="sm" style="color:var(--salvie2);font-weight:600">în curând</p>' : ''}</div><div><p style="font-weight:600">${e(x.eticheta)}</p><p class="sm muted">${e(x.unde)} · ${e(x.detalii)}</p><span class="tag ${ET[x.tip]?.[1] || 'n-in'}" style="margin-top:6px">${ET[x.tip]?.[0] || x.tip}</span></div></li>`).join('')}</ol>`;
+  };
+  $('#c-dn').addEventListener('input', run); run();
+}
+
+function legaCulori() {
+  const N = { normal: ['De obicei normal', 'n-ok'], medic: ['Discutați cu medicul', 'n-at'], urgent: ['Medic în aceeași zi', 'n-al'] };
+  const show = (id) => {
+    const c = DATE.culori.culori.find((x) => x.id === id);
+    app.querySelectorAll('[data-cul]').forEach((b) => b.setAttribute('aria-checked', b.dataset.cul === id));
+    $('#cul-out').innerHTML = `<span style="display:block;height:96px;border-radius:16px;border:1px solid rgba(0,0,0,.1);background:${c.hex}"></span><h2 style="margin-top:14px">${e(c.nume)}</h2><span class="tag ${N[c.nivel][1]}" style="margin-top:8px">${N[c.nivel][0]}</span><p style="margin-top:12px">${e(c.explicatie)}</p>${c.atentie ? `<p style="margin-top:8px;font-weight:500">${e(c.atentie)}</p>` : ''}<p class="sm muted" style="margin-top:14px">Comparație vizuală orientativă. Dacă nu sunteți sigur sau copilul pare bolnav, arătați scutecul sau o fotografie medicului.</p>`;
+  };
+  app.querySelectorAll('[data-cul]').forEach((b) => b.addEventListener('click', () => show(b.dataset.cul)));
+  show(DATE.culori.culori[0].id);
+}
+
+function legaListe() {
+  app.querySelectorAll('[data-lista]').forEach((sec) => {
+    const k = 'checklist-' + sec.dataset.lista;
+    let b = L.get(k, []);
+    const boxes = [...sec.querySelectorAll('input')];
+    const upd = () => { boxes.forEach((x) => (x.checked = b.includes(+x.dataset.i))); sec.querySelector('[data-cnt]').textContent = `${b.length} din ${boxes.length}`; sec.querySelector('[data-bar]').style.width = (b.length / boxes.length) * 100 + '%'; };
+    boxes.forEach((x) => x.addEventListener('change', () => { const i = +x.dataset.i; b = x.checked ? [...b, i] : b.filter((y) => y !== i); L.set(k, b); upd(); }));
+    upd();
+  });
+}
+
+/* ---------------- ruter (#nume) ---------------- */
+let perioadaCeruta = null, ancoraCeruta = null, clickRuta = null, roGrafic = null;
+function randeaza() {
+  clickRuta = null; roGrafic?.disconnect(); roGrafic = null;
+  const h = (location.hash || '#acasa').slice(1);
+  let html, dupa;
+  if (h === 'acasa' || h === '') html = acasa();
+  else if (h === 'teme') { html = acasa(); dupa = () => $('#teme-sec')?.scrollIntoView(); }
+  else if (h === 'semne-de-alarma') html = alarma();
+  else if (ART[h]) html = articol(ART[h]);
+  else if (h === 'ghid') { html = ghid(perioadaCeruta); perioadaCeruta = null; }
+  else if (h === 'instrumente') html = instrumente();
+  else if (h.startsWith('instrument-') && T[h.slice(11)]) html = T[h.slice(11)]();
+  else if (h === 'calendar') { html = T.calendar(); }
+  else if (h === 'intrebari') html = intrebari();
+  else if (h === 'cauta') html = cautaPagina();
+  else if (h === 'despre') html = despre();
+  else if (h === 'confidentialitate') html = confidentialitate();
+  else html = `<div class="w art"><h1>Pagina nu a fost găsită</h1><p style="margin-top:16px"><a href="#acasa">Pagina principală</a></p></div>`;
+  app.innerHTML = html;
+  document.querySelectorAll('.nav a').forEach((a) => (a.getAttribute('href') === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $('#mob').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false');
+  const tool = h.startsWith('instrument-') ? h.slice(11) : h === 'calendar' ? 'calendar' : null;
+  ({ varsta: legaVarsta, pierdere: legaPierdere, jurnal: legaJurnal, greutate: legaGreutate, calendar: legaCalendar, culori: legaCulori, checklisturi: legaListe })[tool]?.();
+  if (h === 'ghid') $('#dn-ghid').addEventListener('input', (ev) => { L.set('data-nasterii', ev.target.value); app.innerHTML = ghid(null); randeazaGhidLeg(); });
+  if (dupa) dupa();
+  else if (ancoraCeruta) { const t = document.getElementById('s-' + ancoraCeruta); ancoraCeruta = null; t ? t.scrollIntoView() : window.scrollTo(0, 0); }
+  else window.scrollTo(0, 0);
+  document.title = (h === 'acasa' || !h) ? 'Acasă cu nou-născutul' : `${(ART[h]?.antet.titlu) || $('h1')?.textContent || ''} · Acasă cu nou-născutul`;
+}
+function randeazaGhidLeg() { $('#dn-ghid').addEventListener('input', (ev) => { L.set('data-nasterii', ev.target.value); app.innerHTML = ghid(null); randeazaGhidLeg(); }); }
+
+document.addEventListener('click', (ev) => {
+  clickRuta?.(ev);
+  const p = ev.target.closest('[data-perioada]');
+  if (p) { perioadaCeruta = p.dataset.perioada; if (location.hash === '#ghid') { ev.preventDefault(); app.innerHTML = ghid(perioadaCeruta); randeazaGhidLeg(); perioadaCeruta = null; } return; }
+  const s = ev.target.closest('[data-sari]');
+  if (s) { document.getElementById(s.dataset.sari)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
+  const a = ev.target.closest('[data-ancora]');
+  if (a) ancoraCeruta = a.dataset.ancora;
+  if (ev.target.closest('[data-del]')) { $('#del').innerHTML = `<div class="nota n-al"><p style="font-weight:600">Sigur? Jurnalele, greutățile, data nașterii și listele bifate vor fi șterse definitiv.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" style="background:var(--alarma-btn);color:#fff" data-del-ok="1">Da, șterge tot</button><button class="btn2" data-del-no="1">Renunță</button></div></div>`; }
+  if (ev.target.closest('[data-del-ok]')) { const n = L.clear(); $('#del').innerHTML = `<p role="status" style="color:var(--salvie2)">${n ? `Au fost șterse ${n} înregistrări.` : 'Nu existau date salvate.'}</p>`; }
+  if (ev.target.closest('[data-del-no]')) randeaza();
+});
+document.addEventListener('submit', (ev) => {
+  if (!ev.target.matches('[data-cauta]')) return;
+  ev.preventDefault();
+  ultimaCautare = ev.target.q.value.trim().slice(0, 100);
+  if (location.hash === '#cauta') randeaza(); else location.hash = 'cauta';
+});
+$('#burger').addEventListener('click', () => { const o = $('#mob').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', String(o)); });
+addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { $('#mob').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false'); } });
+addEventListener('hashchange', randeaza);
+randeaza();
+}
+</script>
+</body>
+</html>

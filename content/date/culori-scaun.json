@@ -1,0 +1,13 @@
+{
+  "nota": "Ghid educațional. Culorile de pe ecran pot diferi de realitate în funcție de lumină și de afișaj. Platforma nu analizează fotografii și nu pune diagnostice.",
+  "culori": [
+    { "id": "meconiu", "nume": "Negru-verzui, lipicios", "hex": "#2b3324", "nivel": "normal", "explicatie": "Meconiul, normal în primele 1–2 zile.", "atentie": "Dacă scaunul este încă negru după ziua 4, anunțați medicul." },
+    { "id": "tranzitie", "nume": "Verde-maroniu", "hex": "#5d5a2e", "nivel": "normal", "explicatie": "Scaun de tranziție, în zilele 3–4.", "atentie": "" },
+    { "id": "mustar", "nume": "Galben-muștar, cu granule", "hex": "#d9a520", "nivel": "normal", "explicatie": "Tipic pentru copilul alăptat, din ziua 5.", "atentie": "" },
+    { "id": "galben-maroniu", "nume": "Galben-maroniu, păstos", "hex": "#a97a2f", "nivel": "normal", "explicatie": "Frecvent la copilul hrănit cu formulă.", "atentie": "" },
+    { "id": "verde", "nume": "Verde", "hex": "#5f7f2a", "nivel": "normal", "explicatie": "De obicei normal, mai ales ocazional.", "atentie": "Discutați cu medicul dacă se însoțește de mucus, sânge, plâns excesiv sau creștere slabă." },
+    { "id": "negru-tarziu", "nume": "Negru, după prima săptămână", "hex": "#1c1c1c", "nivel": "medic", "explicatie": "Poate apărea la copiii care primesc fier.", "atentie": "Dacă nu primește fier sau scaunul este negru, lucios, ca de păcură, contactați medicul în aceeași zi." },
+    { "id": "rosu", "nume": "Roșu sau cu fire de sânge", "hex": "#9b2226", "nivel": "medic", "explicatie": "Poate proveni dintr-o fisură anală, din sânge matern înghițit sau din alte cauze.", "atentie": "Contactați medicul. Sângele abundent sau scaunul ca jeleul roșu-închis necesită urgență." },
+    { "id": "acolic", "nume": "Alb, gri, culoarea argilei sau galben foarte pal", "hex": "#e8e2cf", "nivel": "urgent", "explicatie": "Poate indica o boală a ficatului sau a căilor biliare.", "atentie": "Prezentați-vă la medic în aceeași zi, mai ales dacă copilul este galben și urina este închisă la culoare." }
+  ]
+}

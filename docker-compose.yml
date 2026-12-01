@@ -1,0 +1,18 @@
+services:
+  acasa:
+    build: .
+    image: acasa-cu-nou-nascutul:latest
+    container_name: acasa-cu-nou-nascutul
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "3000:3000"
+    volumes:
+      # Articolele, referințele și versiunile rămân pe disc și supraviețuiesc actualizărilor imaginii.
+      - ./content:/app/content
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache
+    security_opt:
+      - no-new-privileges:true

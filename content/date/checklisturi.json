@@ -1,0 +1,59 @@
+{
+  "liste": [
+    {
+      "id": "locuinta",
+      "titlu": "Pregătirea locuinței",
+      "descriere": "Ce este bine să aveți pregătit înainte de venirea acasă.",
+      "elemente": [
+        "Pătuț sau coș cu saltea fermă, plată, de mărimea exactă",
+        "Cearșafuri cu elastic, fără perne, pături groase sau aparătoare",
+        "Sac de dormit potrivit mărimii, fără glugă",
+        "Loc stabil pentru schimbat scutece, cu toate cele necesare la îndemână",
+        "Scutece, vată sau comprese, șervețele fără parfum, cremă barieră cu oxid de zinc",
+        "Termometru electronic",
+        "Ser fiziologic și aspirator nazal",
+        "Cădiță și termometru de baie",
+        "Haine din bumbac, ușor de îmbrăcat",
+        "Scaun auto omologat, montat cu spatele în direcția de mers",
+        "Detector de fum și, dacă este cazul, de monoxid de carbon",
+        "Medicamentele și produsele de curățenie depozitate sus, închise",
+        "Numerele de telefon importante notate: 112, medic de familie, maternitate"
+      ]
+    },
+    {
+      "id": "externare",
+      "titlu": "La externare",
+      "descriere": "Ce să verificați înainte de a pleca din maternitate.",
+      "elemente": [
+        "Am primit scrisoarea medicală / biletul de externare",
+        "Am primit certificatul medical constatator al nașterii",
+        "Știu greutatea la naștere și la externare",
+        "Știu valoarea bilirubinei și dacă trebuie repetată",
+        "Știu ce vaccinuri s-au făcut (hepatită B, BCG)",
+        "Știu dacă screeningul auditiv, metabolic și pulsoximetria s-au făcut și dacă trebuie repetate",
+        "Știu data primului control și unde",
+        "Am primit recomandările pentru vitamina D",
+        "Știu cum se atașează copilul la sân sau cum se prepară formula",
+        "Știu semnele de alarmă și când sun la 112",
+        "Scaunul auto este montat corect în mașină"
+      ]
+    },
+    {
+      "id": "prima-saptamana",
+      "titlu": "Prima săptămână acasă",
+      "descriere": "Lucruri de urmărit și de făcut în primele zile.",
+      "elemente": [
+        "Am înscris copilul la medicul de familie",
+        "Notez mesele, scutecele ude și scaunele",
+        "Scaunele au devenit galbene până în ziua 5",
+        "Copilul doarme pe spate, în pătuțul lui gol, în camera noastră",
+        "Bontul ombilical este curat și uscat",
+        "Urmăresc icterul la lumina zilei",
+        "Dau vitamina D conform recomandării",
+        "Am programat controalele recomandate (bilirubină, greutate)",
+        "Mă odihnesc când doarme copilul și accept ajutorul",
+        "Mama a fost văzută de medic după externare și știe semnele de alarmă"
+      ]
+    }
+  ]
+}

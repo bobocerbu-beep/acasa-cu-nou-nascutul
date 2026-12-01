@@ -1,0 +1,20 @@
+{
+  "nota": "Calendar orientativ, bazat pe normele CNAS și pe calendarul național de vaccinare din România. Verificați cu medicul de familie; datele exacte pot diferi.",
+  "evenimente": [
+    { "id": "hepb", "zi": 0, "eticheta": "Vaccin hepatită B", "tip": "vaccin", "unde": "Maternitate", "detalii": "În primele 24 de ore de viață." },
+    { "id": "screening", "zi": 2, "eticheta": "Screening metabolic, auditiv, pulsoximetrie", "tip": "screening", "unde": "Maternitate", "detalii": "De obicei înainte de externare. Verificați în scrisoarea medicală." },
+    { "id": "bcg", "zi": 3, "eticheta": "Vaccin BCG", "tip": "vaccin", "unde": "Maternitate", "detalii": "În zilele 2–7 de viață." },
+    { "id": "mf-externare", "zi": 4, "eticheta": "Consultația medicului de familie după externare", "tip": "control", "unde": "La domiciliu", "detalii": "Conform normelor, după externarea din maternitate. Data depinde de ziua externării." },
+    { "id": "greutate-14", "zi": 14, "eticheta": "Verificarea recuperării greutății de la naștere", "tip": "control", "unde": "Medic de familie", "detalii": "Majoritatea copiilor recuperează greutatea până la 10–14 zile." },
+    { "id": "icter-14", "zi": 14, "eticheta": "Icter prezent? Evaluare", "tip": "atentie", "unde": "Medic de familie", "detalii": "Icterul care persistă după 14 zile la termen (21 de zile la prematur) trebuie evaluat." },
+    { "id": "stare-civila", "zi": 30, "eticheta": "Termen pentru înregistrarea nașterii", "tip": "administrativ", "unde": "Starea civilă", "detalii": "Verificați la primărie termenul legal și actele necesare." },
+    { "id": "mf-1luna", "zi": 30, "eticheta": "Consultația de la 1 lună", "tip": "control", "unde": "La domiciliu", "detalii": "Medicul de familie, conform normelor CNAS." },
+    { "id": "sold", "zi": 35, "eticheta": "Ecografie de șold", "tip": "screening", "unde": "Medic specialist", "detalii": "Frecvent recomandată la 4–6 săptămâni; recomandările diferă între țări." },
+    { "id": "rota-start", "zi": 42, "eticheta": "Vaccin rotavirus (opțional) – se poate începe", "tip": "optional", "unde": "Medic de familie", "detalii": "Opțional, contra cost. Prima doză de la 6 săptămâni; schema se încheie până la vârsta indicată de producător." },
+    { "id": "vacc-2luni", "zi": 61, "eticheta": "Consultația de la 2 luni + vaccin hexavalent + pneumococic", "tip": "vaccin", "unde": "Medic de familie", "detalii": "Calendarul național." },
+    { "id": "vacc-4luni", "zi": 122, "eticheta": "Consultația de la 4 luni + vaccin hexavalent + pneumococic", "tip": "vaccin", "unde": "Medic de familie", "detalii": "Calendarul național." },
+    { "id": "mf-6luni", "zi": 183, "eticheta": "Consultația de la 6 luni", "tip": "control", "unde": "Medic de familie", "detalii": "Discuție despre diversificare." },
+    { "id": "vacc-11luni", "zi": 335, "eticheta": "Vaccin hexavalent + pneumococic (11 luni)", "tip": "vaccin", "unde": "Medic de familie", "detalii": "Calendarul național." },
+    { "id": "vacc-12luni", "zi": 365, "eticheta": "Vaccin ROR (12 luni)", "tip": "vaccin", "unde": "Medic de familie", "detalii": "Calendarul național." }
+  ]
+}

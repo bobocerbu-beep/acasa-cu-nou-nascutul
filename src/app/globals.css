@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+
+/* Identitate vizuală: alb cald, verde salvie, crem, gri antracit. Accent roșu doar pentru urgențe. */
+@theme {
+  --color-fundal: #fbf9f5;
+  --color-crem: #f3eee4;
+  --color-crem-inchis: #e8e0d0;
+  --color-salvie: #6f8f78;
+  --color-salvie-inchis: #3f5e49;
+  --color-salvie-deschis: #e2eae3;
+  --color-antracit: #2a2d2e;
+  --color-gri: #646a6b;
+  --color-linie: #e4dfd5;
+  --color-alarma: #a8261d;
+  --color-alarma-fundal: #fbecea;
+  --color-atentie: #7f5300;
+  --color-atentie-fundal: #faf1de;
+
+  --font-display: var(--font-serif), 'Iowan Old Style', Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-fundal text-antracit font-sans antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    @apply font-display text-antracit;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-salvie-inchis);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fundal: #161918;
+    --color-crem: #1f2321;
+    --color-crem-inchis: #2a302d;
+    --color-salvie: #8fb099;
+    --color-salvie-inchis: #b5d1bd;
+    --color-salvie-deschis: #23302a;
+    --color-antracit: #eceae5;
+    --color-gri: #a9aeac;
+    --color-linie: #333936;
+    --color-alarma: #ff8a80;
+    --color-alarma-fundal: #3a1e1c;
+    --color-atentie: #f1c27a;
+    --color-atentie-fundal: #33291a;
+  }
+}
+
+/* Tipografia articolelor (conținut MDX) */
+.prose-medical { max-width: 68ch; }
+.prose-medical p { margin: 0.75rem 0; }
+.prose-medical h3 { font-size: 1.3rem; margin: 2rem 0 0.5rem; line-height: 1.25; scroll-margin-top: 5rem; }
+.prose-medical ul, .prose-medical ol { margin: 0.75rem 0; padding-left: 1.25rem; }
+.prose-medical ul { list-style: disc; }
+.prose-medical ol { list-style: decimal; }
+.prose-medical li { margin: 0.35rem 0; padding-left: 0.25rem; }
+.prose-medical li::marker { color: var(--color-salvie); }
+.prose-medical strong { font-weight: 650; }
+.prose-medical a { color: var(--color-salvie-inchis); text-decoration: underline; text-underline-offset: 3px; }
+.prose-medical .tabel { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--color-linie); border-radius: 0.9rem; }
+.prose-medical table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.prose-medical th { text-align: left; font-weight: 600; background: var(--color-crem); }
+.prose-medical th, .prose-medical td { padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--color-linie); vertical-align: top; }
+.prose-medical tr:last-child td { border-bottom: 0; }

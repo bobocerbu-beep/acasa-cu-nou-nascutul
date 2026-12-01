@@ -1,0 +1,227 @@
+{
+  "_info": "Registrul referințelor. 'verificat' devine true numai după ce un medic a deschis linkul și a confirmat ediția curentă. Nu adăugați referințe neconsultate.",
+  "who-postnatal-2022": {
+    "org": "World Health Organization",
+    "titlu": "WHO recommendations on maternal and newborn care for a positive postnatal experience",
+    "an": 2022,
+    "url": "https://www.who.int/publications/i/item/9789240045989",
+    "verificat": false
+  },
+  "nice-ng194": {
+    "org": "NICE",
+    "titlu": "Postnatal care (NG194)",
+    "an": 2021,
+    "url": "https://www.nice.org.uk/guidance/ng194",
+    "verificat": false
+  },
+  "nice-ng143": {
+    "org": "NICE",
+    "titlu": "Fever in under 5s: assessment and initial management (NG143)",
+    "an": 2019,
+    "url": "https://www.nice.org.uk/guidance/ng143",
+    "verificat": false
+  },
+  "nice-cg98": {
+    "org": "NICE",
+    "titlu": "Jaundice in newborn babies under 28 days (CG98)",
+    "an": 2010,
+    "nota": "Actualizat ulterior; verificați data ultimei revizuiri pe pagină.",
+    "url": "https://www.nice.org.uk/guidance/cg98",
+    "verificat": false
+  },
+  "aap-somn-2022": {
+    "org": "American Academy of Pediatrics",
+    "titlu": "Moon RY et al. Sleep-Related Infant Deaths: Updated 2022 Recommendations for Reducing Infant Deaths in the Sleep Environment. Pediatrics 2022;150(1):e2022057990",
+    "an": 2022,
+    "url": "https://doi.org/10.1542/peds.2022-057990",
+    "verificat": false
+  },
+  "aap-alaptare-2022": {
+    "org": "American Academy of Pediatrics",
+    "titlu": "Meek JY, Noble L. Policy Statement: Breastfeeding and the Use of Human Milk. Pediatrics 2022;150(1):e2022057988",
+    "an": 2022,
+    "url": "https://doi.org/10.1542/peds.2022-057988",
+    "verificat": false
+  },
+  "aap-bilirubina-2022": {
+    "org": "American Academy of Pediatrics",
+    "titlu": "Kemper AR et al. Clinical Practice Guideline Revision: Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation. Pediatrics 2022;150(3):e2022058859",
+    "an": 2022,
+    "url": "https://doi.org/10.1542/peds.2022-058859",
+    "verificat": false
+  },
+  "aap-vitk-2022": {
+    "org": "American Academy of Pediatrics",
+    "titlu": "Hand I et al. Vitamin K and the Newborn Infant. Pediatrics 2022;149(3):e2021056036",
+    "an": 2022,
+    "url": "https://doi.org/10.1542/peds.2021-056036",
+    "verificat": false
+  },
+  "who-alaptare": {
+    "org": "World Health Organization",
+    "titlu": "Breastfeeding – pagina tematică OMS",
+    "url": "https://www.who.int/health-topics/breastfeeding",
+    "verificat": false
+  },
+  "who-formula-2007": {
+    "org": "World Health Organization / FAO",
+    "titlu": "Safe preparation, storage and handling of powdered infant formula: guidelines",
+    "an": 2007,
+    "url": "https://www.who.int/publications/i/item/9789241595414",
+    "verificat": false
+  },
+  "who-crestere": {
+    "org": "World Health Organization",
+    "titlu": "WHO Child Growth Standards",
+    "url": "https://www.who.int/tools/child-growth-standards",
+    "verificat": false
+  },
+  "who-wfa-tabele": {
+    "org": "World Health Organization",
+    "titlu": "Weight-for-age, birth to 13 weeks (z-scores) – tabele băieți și fete",
+    "url": "https://who.int/tools/child-growth-standards/standards/weight-for-age",
+    "verificat": false
+  },
+  "abm-3-suplimentare": {
+    "org": "Academy of Breastfeeding Medicine",
+    "titlu": "Kellams A et al. ABM Clinical Protocol #3: Supplementary Feedings in the Healthy Term Breastfed Neonate, Revised 2017. Breastfeed Med 2017;12(4):188-198",
+    "an": 2017,
+    "url": "https://doi.org/10.1089/bfm.2017.29038.ajk",
+    "verificat": false
+  },
+  "abm-8-pastrare": {
+    "org": "Academy of Breastfeeding Medicine",
+    "titlu": "Eglash A, Simon L. ABM Clinical Protocol #8: Human Milk Storage Information for Home Use for Full-Term Infants, Revised 2017. Breastfeed Med 2017;12(7):390-395",
+    "an": 2017,
+    "url": "https://doi.org/10.1089/bfm.2017.29047.aje",
+    "verificat": false
+  },
+  "abm-36-mastita": {
+    "org": "Academy of Breastfeeding Medicine",
+    "titlu": "Mitchell KB et al. ABM Clinical Protocol #36: The Mastitis Spectrum, Revised 2022. Breastfeed Med 2022;17(5):360-376",
+    "an": 2022,
+    "url": "https://doi.org/10.1089/bfm.2022.29207.kbm",
+    "verificat": false
+  },
+  "abm-protocoale": {
+    "org": "Academy of Breastfeeding Medicine",
+    "titlu": "Lista protocoalelor clinice ABM",
+    "url": "https://www.bfmed.org/protocols",
+    "verificat": false
+  },
+  "espghan-aplv-2024": {
+    "org": "ESPGHAN",
+    "titlu": "Vandenplas Y et al. Management of Cow's Milk Protein Allergy in Infants and Children: An ESPGHAN Position Paper. J Pediatr Gastroenterol Nutr 2024;78(2):386-413",
+    "an": 2024,
+    "url": "https://doi.org/10.1097/MPG.0000000000003897",
+    "verificat": false
+  },
+  "espghan-reflux-2018": {
+    "org": "NASPGHAN / ESPGHAN",
+    "titlu": "Rosen R et al. Pediatric Gastroesophageal Reflux Clinical Practice Guidelines. J Pediatr Gastroenterol Nutr 2018;66(3):516-554",
+    "an": 2018,
+    "url": "https://doi.org/10.1097/MPG.0000000000001889",
+    "verificat": false
+  },
+  "espghan-prematur-2023": {
+    "org": "ESPGHAN",
+    "titlu": "Embleton ND et al. Enteral Nutrition in Preterm Infants (2022): A Position Paper From the ESPGHAN Committee on Nutrition. J Pediatr Gastroenterol Nutr 2023;76(2):248-268",
+    "an": 2023,
+    "url": "https://doi.org/10.1097/MPG.0000000000003642",
+    "verificat": false
+  },
+  "espghan-probiotice-2020": {
+    "org": "ESPGHAN",
+    "titlu": "van den Akker CHP et al. Probiotics and Preterm Infants: A Position Paper by the ESPGHAN Committee on Nutrition and Working Group for Probiotics and Prebiotics. J Pediatr Gastroenterol Nutr 2020;70(5):664-680",
+    "an": 2020,
+    "url": "https://doi.org/10.1097/MPG.0000000000002655",
+    "verificat": false
+  },
+  "espghan-vitd-2013": {
+    "org": "ESPGHAN",
+    "titlu": "Braegger C et al. Vitamin D in the Healthy European Paediatric Population. J Pediatr Gastroenterol Nutr 2013;56(6):692-701",
+    "an": 2013,
+    "url": "https://doi.org/10.1097/MPG.0b013e31828f3c05",
+    "verificat": false
+  },
+  "erc-ghiduri": {
+    "org": "European Resuscitation Council",
+    "titlu": "ERC Guidelines – Paediatric Life Support (ediția în vigoare)",
+    "nota": "Verificați ediția curentă (ghidurile ERC se actualizează periodic) înainte de publicare.",
+    "url": "https://www.cprguidelines.eu/",
+    "verificat": false
+  },
+  "cdc-alaptare": {
+    "org": "CDC",
+    "titlu": "Breastfeeding – Proper Storage and Preparation of Breast Milk",
+    "url": "https://www.cdc.gov/breastfeeding/",
+    "nota": "Link către secțiunea generală; înlocuiți cu pagina exactă după verificare.",
+    "verificat": false
+  },
+  "cdc-formula": {
+    "org": "CDC",
+    "titlu": "Infant formula preparation and storage / Cronobacter",
+    "url": "https://www.cdc.gov/nutrition/",
+    "nota": "Link către secțiunea generală; înlocuiți cu pagina exactă după verificare.",
+    "verificat": false
+  },
+  "unicef-bfi": {
+    "org": "UNICEF UK",
+    "titlu": "Baby Friendly Initiative – resurse pentru părinți (scutece și scaune, alăptare, somn)",
+    "url": "https://www.unicef.org.uk/babyfriendly/",
+    "verificat": false
+  },
+  "ms-ro": {
+    "org": "Ministerul Sănătății din România",
+    "titlu": "Ministerul Sănătății – programe naționale, legislație",
+    "url": "https://www.ms.ro/",
+    "verificat": false
+  },
+  "insp-cnscbt": {
+    "org": "Institutul Național de Sănătate Publică / CNSCBT",
+    "titlu": "Calendarul național de vaccinare și materiale pentru părinți",
+    "url": "https://www.cnscbt.ro/",
+    "verificat": false
+  },
+  "insp": {
+    "org": "Institutul Național de Sănătate Publică",
+    "titlu": "INSP – campanii și materiale de sănătate publică",
+    "url": "https://insp.gov.ro/",
+    "verificat": false
+  },
+  "ordin-ms-964-2022": {
+    "org": "Ministerul Sănătății din România",
+    "titlu": "Ordinul MS nr. 964/2022 privind normele tehnice de realizare a programelor naționale de sănătate publică",
+    "an": 2022,
+    "url": "https://legislatie.just.ro/",
+    "nota": "Căutați actul pe portalul legislativ și înlocuiți cu linkul direct.",
+    "verificat": false
+  },
+  "cnas-pachet": {
+    "org": "CNAS",
+    "titlu": "Pachetul de servicii în asistența medicală primară – consultații preventive pentru copii (externare, 1 lună, 2, 4, 6, 9, 12 luni)",
+    "url": "https://cnas.ro/",
+    "nota": "Verificați normele în vigoare pentru anul curent.",
+    "verificat": false
+  },
+  "anm-nirsevimab": {
+    "org": "ANMDMR",
+    "titlu": "Rapoarte de evaluare a tehnologiilor medicale – nirsevimab (Beyfortus)",
+    "url": "https://www.anm.ro/",
+    "nota": "Statutul de compensare se schimbă; verificați decizia curentă.",
+    "verificat": false
+  },
+  "ema-nirsevimab": {
+    "org": "European Medicines Agency",
+    "titlu": "Beyfortus (nirsevimab) – EPAR",
+    "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/beyfortus",
+    "verificat": false
+  },
+  "protocoale-nationale-neo": {
+    "org": "Ministerul Sănătății / Asociația de Neonatologie din România",
+    "titlu": "Ghiduri clinice naționale de neonatologie",
+    "url": "https://www.ms.ro/",
+    "nota": "Adăugați ghidul specific (titlu, an, link) folosit în unitatea dumneavoastră.",
+    "verificat": false
+  }
+}

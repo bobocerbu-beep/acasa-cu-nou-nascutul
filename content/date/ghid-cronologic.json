@@ -1,0 +1,101 @@
+{
+  "nota": "Informații orientative. Fiecare copil are ritmul lui; recomandările medicului curant au prioritate.",
+  "perioade": [
+    {
+      "id": "ziua-1",
+      "eticheta": "Ziua 1",
+      "deLa": 0,
+      "panaLa": 0,
+      "alimentatie": "Colostru, în cantități mici. Puneți copilul la sân cât mai des, ideal în prima oră după naștere și apoi la cerere. Unii nou-născuți sunt somnolenți după naștere.",
+      "scutece": "Cel puțin 1 scutec ud. Meconiu negru-verzui, lipicios.",
+      "somn": "Somn lung după efortul nașterii, alternând cu perioade de veghe. Pe spate, în pătuțul de lângă mamă.",
+      "dezvoltare": "Reflexe de căutare și supt bine exprimate. Contactul piele pe piele ajută la menținerea temperaturii.",
+      "controale": "Vaccin hepatită B în primele 24 de ore. Examen clinic neonatal.",
+      "articole": ["alaptarea", "somnul", "urina-si-scaunele"]
+    },
+    {
+      "id": "ziua-2",
+      "eticheta": "Ziua 2",
+      "deLa": 1,
+      "panaLa": 1,
+      "alimentatie": "Mese foarte dese, adesea grupate seara și noaptea. Este normal ca bebelușul să ceară sânul de multe ori.",
+      "scutece": "Cel puțin 2 scutece ude. Meconiu. Pot apărea cristale de urați (pete roz-portocalii).",
+      "somn": "Mai treaz și mai „pofticios” decât în prima zi, mai ales noaptea.",
+      "dezvoltare": "Poate începe să apară icterul ușor după 24 de ore.",
+      "controale": "Screeningul metabolic, auditiv și pulsoximetria se fac de obicei în primele zile, înainte de externare. Vaccin BCG în zilele 2–7.",
+      "articole": ["alaptarea", "icterul-neonatal", "vaccinare-si-screening"]
+    },
+    {
+      "id": "ziua-3",
+      "eticheta": "Ziua 3",
+      "deLa": 2,
+      "panaLa": 2,
+      "alimentatie": "Lactația începe să se instaleze: sânii devin mai plini. Atenție la angorjare și la atașarea corectă.",
+      "scutece": "Cel puțin 3 scutece ude, mai grele. Scaun de tranziție, verde-maroniu.",
+      "somn": "Treziri frecvente pentru masă. Nu lăsați mai mult de aproximativ 3 ore fără masă în aceste zile, dacă medicul nu a recomandat altfel.",
+      "dezvoltare": "Scăderea în greutate atinge de obicei maximul în zilele 3–4. Icterul poate fi mai vizibil.",
+      "controale": "Externare frecventă. Verificați scrisoarea medicală: bilirubina, greutatea, screeningurile, data primului control.",
+      "articole": ["alaptarea", "icterul-neonatal", "greutatea-si-dezvoltarea", "primele-zile-acasa"]
+    },
+    {
+      "id": "zilele-4-7",
+      "eticheta": "Zilele 4–7",
+      "deLa": 3,
+      "panaLa": 6,
+      "alimentatie": "De 8–12 ori sau mai des în 24 de ore. Se aud înghițituri, sânii sunt mai moi după masă.",
+      "scutece": "Ziua 4: cel puțin 4 scutece ude; zilele 5–6: cel puțin 5; ziua 7: cel puțin 6, grele. Scaune galbene până în ziua 5.",
+      "somn": "Somn în reprize scurte, ziua și noaptea. Somn pe spate, pătuț gol.",
+      "dezvoltare": "Greutatea începe să crească. Bontul ombilical se usucă și se înnegrește.",
+      "controale": "Vizita medicului de familie la domiciliu după externare. Control al bilirubinei sau al greutății, dacă a fost recomandat.",
+      "articole": ["urina-si-scaunele", "igiena-si-ingrijirea", "primele-zile-acasa"]
+    },
+    {
+      "id": "saptamana-2",
+      "eticheta": "Săptămâna 2",
+      "deLa": 7,
+      "panaLa": 13,
+      "alimentatie": "Alăptarea devine mai sigură. Pot apărea zile cu mese foarte dese.",
+      "scutece": "Cel puțin 6 scutece ude grele pe zi și cel puțin 2 scaune galbene.",
+      "somn": "Aproximativ 14–17 ore pe zi în total, cu treziri frecvente.",
+      "dezvoltare": "Greutatea de la naștere este recuperată de obicei până la 10–14 zile. Bontul ombilical cade de obicei în 5–15 zile.",
+      "controale": "Dacă greutatea de la naștere nu este recuperată la 14 zile sau icterul persistă, contactați medicul.",
+      "articole": ["greutatea-si-dezvoltarea", "icterul-neonatal", "igiena-si-ingrijirea"]
+    },
+    {
+      "id": "saptamanile-3-4",
+      "eticheta": "Săptămânile 3–4",
+      "deLa": 14,
+      "panaLa": 27,
+      "alimentatie": "Bebelușul mănâncă mai eficient. După stabilirea alăptării, suzeta poate fi oferită la culcare.",
+      "scutece": "Cel puțin 6 scutece ude, scaune galbene frecvente.",
+      "somn": "Plânsul începe să crească treptat, mai ales seara.",
+      "dezvoltare": "Privește fețele, reacționează la sunete. Timp pe burtă, sub supraveghere, de mai multe ori pe zi. Poate apărea acneea neonatală.",
+      "controale": "Icterul care persistă după 14 zile (21 la prematur) trebuie evaluat. Ecografia de șold se programează de obicei la 4–6 săptămâni.",
+      "articole": ["plansul-colicile-refluxul", "particularitati-normale", "vaccinare-si-screening"]
+    },
+    {
+      "id": "luna-2",
+      "eticheta": "Luna 2",
+      "deLa": 28,
+      "panaLa": 59,
+      "alimentatie": "Alimentație exclusivă cu lapte. Vitamina D zilnic, conform recomandării medicului.",
+      "scutece": "La copilul alăptat, după 6 săptămâni scaunele pot deveni mai rare; important este să fie moi.",
+      "somn": "Primele perioade mai lungi de somn noaptea la unii copii. Plânsul este de obicei maxim în jurul a 6–8 săptămâni.",
+      "dezvoltare": "Zâmbetul social apare în jurul a 6–8 săptămâni. Ridică mai bine capul pe burtă.",
+      "controale": "Consultația medicului de familie la 1 lună (la domiciliu). Ecografie de șold, dacă este recomandată. Pregătiți vaccinurile de la 2 luni.",
+      "articole": ["plansul-colicile-refluxul", "greutatea-si-dezvoltarea", "vitamine-si-profilaxie"]
+    },
+    {
+      "id": "luna-3",
+      "eticheta": "Luna 3",
+      "deLa": 60,
+      "panaLa": 92,
+      "alimentatie": "Mesele devin mai previzibile la mulți copii. Alimentația rămâne exclusiv cu lapte.",
+      "scutece": "Număr de scutece ude constant; scaune variabile ca frecvență.",
+      "somn": "Plânsul începe să scadă. Continuați somnul pe spate, în camera părinților.",
+      "dezvoltare": "Ține capul mai stabil, urmărește obiectele, gângurește, își duce mâinile la gură.",
+      "controale": "Consultația și vaccinurile de la 2 luni (hexavalent și pneumococic) la medicul de familie. Următoarele vaccinuri la 4 luni.",
+      "articole": ["vaccinare-si-screening", "greutatea-si-dezvoltarea", "somnul"]
+    }
+  ]
+}
