@@ -11,7 +11,7 @@ export default function Offline() {
         internet.
       </p>
       <div className="mt-6 rounded-2xl bg-alarma-fundal p-5 text-alarma">
-        <p className="font-semibold">În caz de urgență sunați la 112. Apelul funcționează și fără internet.</p>
+        <p className="font-semibold">Semnele de alarmă sunt disponibile și fără internet.</p>
         <Link href="/semne-de-alarma" className="mt-2 inline-block font-semibold underline">Semnele de alarmă</Link>
       </div>
     </div>

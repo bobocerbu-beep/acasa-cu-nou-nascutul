@@ -60,7 +60,7 @@ button,input,select{font:inherit;color:inherit}
 .mob a:hover{background:var(--crem)}
 @media(min-width:1024px){.nav{display:flex}.alarm-btn{margin-left:8px}.burger{display:none}}
 /* bară urgență mobil */
-.sos{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--linie);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sos{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--linie);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:grid;gap:8px}
 .sos a{min-height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;text-decoration:none;font-size:16px}
 .sos .s1{background:var(--alarma-bg);color:var(--alarma)}
 .sos .s2{background:var(--alarma-btn);color:#fff}
@@ -230,9 +230,9 @@ label.f{display:grid;gap:6px;font-weight:500}
 <footer><div class="w">
   <div><p style="font-family:var(--serif);font-size:19px">Acasă cu nou-născutul</p><p class="sm muted" style="margin-top:8px">Gratuit, fără cont și fără reclame. Informațiile au rol educațional și nu înlocuiesc consultul medical.</p></div>
   <div class="sm"><a href="#semne-de-alarma" style="color:var(--alarma);font-weight:600">Semne de alarmă</a><a href="#despre">Despre, autori și evaluare medicală</a><a href="#confidentialitate">Confidențialitate</a><a href="#intrebari">Întrebări frecvente</a></div>
-  <div class="sm muted"><p>În caz de urgență sunați la <b style="color:var(--ink)">112</b>.</p><p class="prev">Previzualizare generată din fișierele de conținut ale proiectului. Toate materialele sunt ciorne neevaluate medical.</p></div>
+  <div class="sm muted"><p class="prev">Previzualizare generată din fișierele de conținut ale proiectului. Toate materialele sunt ciorne neevaluate medical.</p></div>
 </div></footer>
-<nav class="sos" aria-label="Urgență"><a class="s1" href="#semne-de-alarma">Semne de alarmă</a><a class="s2" href="tel:112">Sună la 112</a></nav>
+<nav class="sos" aria-label="Urgență"><a class="s2" href="#semne-de-alarma">Semne de alarmă</a></nav>
 <script>
 {
 /*__DATE__*/
@@ -271,12 +271,13 @@ const IC = {
 };
 const svg = (n, w = 22) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || IC.house}</svg>`;
 const SX_IC = {
+  get apel112() { return IC.siren; },
   normal: '<path d="M22 11v1a10 10 0 1 1-5.9-9.1"/><path d="m9 11 3 3L22 4"/>',
   actiune: '<path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.8-2.8l-4.2 3.9"/>',
   evitat: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
   medic: '<path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
   urgent: '<path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4M12 17h.01"/>',
-  apel112: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  apel112old: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
 };
 
 const ART = Object.fromEntries(DATE.articole.map((a) => [a.antet.slug, a]));
@@ -314,11 +315,11 @@ function acasa() {
   </div></section>
   <div class="w">
     <section class="alarma" aria-labelledby="al-t">
-      <div><h2 id="al-t">${svg('siren', 24)} Sunați imediat la 112</h2><ul>
+      <div><h2 id="al-t">${svg('siren', 24)} Semne de alarmă majore</h2><ul>
         <li>Nu respiră sau are pauze de respirație de 20 de secunde sau mai mult</li><li>Buze sau față vinete</li><li>Respirație foarte grea, cu tiraj sau geamăt</li><li>Convulsii sau nu poate fi trezit</li><li>Vărsături verzi</li></ul></div>
-      <div class="u"><h3>Mergeți la medic în aceeași zi</h3><ul>
+      <div class="u"><h3>Necesită consult medical în aceeași zi</h3><ul>
         <li>Temperatură de cel puțin 38°C sub vârsta de 3 luni</li><li>Refuză mesele, foarte puține scutece ude</li><li>Icter accentuat sau scaune albe-gri</li></ul></div>
-      <div class="act"><a class="b112" href="tel:112">112</a><a class="blist" href="#semne-de-alarma">Lista completă →</a></div>
+      <div class="act"><a class="b112" href="#semne-de-alarma">Lista completă →</a></div>
     </section>
     <section class="sec" id="teme-sec"><h2>Teme medicale</h2><p class="muted">Fiecare temă explică ce este normal, ce puteți face, ce trebuie evitat și când este nevoie de medic.</p>
       <ul class="grid3">${teme.map((a) => `<li><a class="card" href="#${a.antet.slug}"><span class="ic">${svg(a.antet.pictograma)}</span><span><b>${e(a.antet.titlu)}</b><span class="d">${e(a.antet.rezumat)}</span></span></a></li>`).join('')}</ul></section>
@@ -358,7 +359,7 @@ function articol(a, extra = '') {
 }
 
 function alarma() {
-  return articol(ART['semne-de-alarma'], `<div style="background:var(--alarma-bg);border-bottom:1px solid color-mix(in srgb,var(--alarma) 20%,transparent)"><div class="w" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px"><p style="margin-right:auto;font-weight:600;color:var(--alarma)">Copilul nu respiră, este vânăt sau face convulsii?</p><a class="b112" href="tel:112">Sunați la 112</a></div></div>`);
+  return articol(ART['semne-de-alarma']);
 }
 
 function ghid(idInit) {
@@ -381,7 +382,7 @@ function instrumente() {
 }
 
 const NOTA_LOCALA = '<p class="nota n-in xs muted">Datele rămân doar în acest browser, pe acest dispozitiv. Nu sunt trimise nicăieri. Pe un dispozitiv folosit în comun, ștergeți-le după utilizare (pagina Confidențialitate).</p>';
-const NOTA_ND = '<p class="xs muted">Rezultatul este orientativ și nu înlocuiește evaluarea medicală. Dacă observați un semn de alarmă, nu așteptați rezultatul unui instrument: sunați la 112 sau mergeți la medic.</p>';
+const NOTA_ND = '<p class="xs muted">Rezultatul este orientativ și nu înlocuiește evaluarea medicală. Dacă observați un semn de alarmă, nu așteptați rezultatul unui instrument: consultați imediat un medic.</p>';
 const cadru = (id, corp) => { const i = INSTR.find((x) => x[0] === id); return `<div class="w art"><nav class="crumb"><a href="#instrumente">Instrumente</a></nav><h1 style="margin-top:8px;font-size:clamp(30px,5vw,44px)">${e(i[1])}</h1><p class="muted" style="margin-top:8px">${e(i[2])}</p>${corp}</div>`; };
 
 const T = {
@@ -428,7 +429,7 @@ function cautaPagina() {
   return `<div class="w art" style="max-width:820px"><h1>Căutare</h1>${formCauta(ultimaCautare)}
   ${ultimaCautare ? `<p class="muted" role="status" style="margin-top:14px">${r.length ? `${r.length} rezultate pentru „${e(ultimaCautare)}”` : `Niciun rezultat pentru „${e(ultimaCautare)}”. Încercați un cuvânt mai simplu.`}</p>` : ''}
   <ul style="list-style:none;padding:0;display:grid;gap:10px;margin-top:14px">${r.map((x) => `<li><a class="card" style="display:block" href="#${x.slug}" data-ancora="${e(x.ancora)}"><span class="sm muted">${e(x.titluArticol)}</span><b style="margin-top:2px">${e(x.titlu)}</b><span class="sm muted" style="display:block;margin-top:4px">${e(x.fragment)}</span></a></li>`).join('')}</ul>
-  <p class="nota n-al" style="margin-top:28px">Căutați un simptom grav? Consultați <a href="#semne-de-alarma" style="font-weight:600">semnele de alarmă</a> sau sunați la 112.</p></div>`;
+  <p class="nota n-al" style="margin-top:28px">Căutați un simptom grav? Consultați <a href="#semne-de-alarma" style="font-weight:600">semnele de alarmă</a>.</p></div>`;
 }
 
 function despre() {

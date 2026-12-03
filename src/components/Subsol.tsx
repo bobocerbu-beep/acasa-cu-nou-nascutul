@@ -19,7 +19,7 @@ export function Subsol() {
           <Link href="/intrebari">Întrebări frecvente</Link>
         </nav>
         <div className="text-[15px] text-gri">
-          <p>În caz de urgență sunați la <a href="tel:112" className="font-semibold text-antracit">112</a>.</p>
+          <p><Link href="/semne-de-alarma" className="font-semibold text-alarma">Semne de alarmă</Link></p>
           {site.institutie.telefon && <p className="mt-1">Telefon: {site.institutie.telefon}</p>}
           {site.institutie.email && <p className="mt-1">E-mail: {site.institutie.email}</p>}
         </div>

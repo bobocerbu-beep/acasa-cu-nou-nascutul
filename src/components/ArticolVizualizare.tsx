@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { AlertTriangle, BadgeCheck, Ban, CheckCircle2, ExternalLink, HandHeart, Phone, Stethoscope } from 'lucide-react';
+import { AlertTriangle, BadgeCheck, Ban, CheckCircle2, ExternalLink, HandHeart, Siren, Stethoscope } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Markdown } from '@/components/Markdown';
 import { Pictograma } from '@/components/Pictograma';
@@ -13,7 +13,7 @@ const STIL: Partial<Record<TipSectiune, { cls: string; icon: ReactNode }>> = {
   evitat: { cls: 'bg-crem border-linie', icon: <Ban className="h-5 w-5 text-gri" /> },
   medic: { cls: 'bg-atentie-fundal border-atentie/25', icon: <Stethoscope className="h-5 w-5 text-atentie" /> },
   urgent: { cls: 'bg-alarma-fundal border-alarma/30', icon: <AlertTriangle className="h-5 w-5 text-alarma" /> },
-  apel112: { cls: 'bg-alarma-fundal border-alarma/40', icon: <Phone className="h-5 w-5 text-alarma" /> },
+  apel112: { cls: 'bg-alarma-fundal border-alarma/40', icon: <Siren className="h-5 w-5 text-alarma" /> },
 };
 
 function dataRo(iso: string) {

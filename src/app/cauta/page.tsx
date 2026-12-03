@@ -39,7 +39,7 @@ export default async function Cautare({ searchParams }: { searchParams: Promise<
         ))}
       </ul>
       <p className="mt-8 rounded-xl bg-alarma-fundal p-4 text-alarma">
-        Căutați un simptom grav? Consultați <Link href="/semne-de-alarma" className="font-semibold underline">semnele de alarmă</Link> sau sunați la 112.
+        Căutați un simptom grav? Consultați <Link href="/semne-de-alarma" className="font-semibold underline">semnele de alarmă</Link>.
       </p>
     </div>
   );

@@ -146,8 +146,8 @@ export function normalizeazaAntet(d: Record<string, unknown>, slugImplicit = '')
 export function tipSectiune(titlu: string): TipSectiune {
   const t = normalizeaza(titlu);
   if (t.startsWith('pe scurt')) return 'rezumat';
-  if (t.includes('112')) return 'apel112';
   if (t.includes('evaluare urgenta') || t.includes('aceeasi zi')) return 'urgent';
+  if (t.startsWith('semne de alarma') || t.includes('112')) return 'apel112';
   if (t.startsWith('cand contactati')) return 'medic';
   if (t.startsWith('ce este normal')) return 'normal';
   if (t.startsWith('ce pot face') || t.startsWith('ce trebuie sa faca')) return 'actiune';

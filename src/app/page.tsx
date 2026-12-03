@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Calculator, CalendarDays, ClipboardCheck, LineChart, NotebookPen, Palette, Phone, Search, Siren } from 'lucide-react';
+import { ArrowRight, Calculator, CalendarDays, ClipboardCheck, LineChart, NotebookPen, Palette, Search, Siren } from 'lucide-react';
 import { IlustratieNouNascut } from '@/components/Ilustratie';
 import { Pictograma } from '@/components/Pictograma';
 import { articolePublice, citesteDate, intrebariFrecvente } from '@/lib/continut';
@@ -81,7 +81,7 @@ export default async function Acasa() {
         <div className="grid gap-5 rounded-[var(--radius-card)] border border-alarma/30 bg-alarma-fundal p-5 sm:p-7 md:grid-cols-[1fr_1fr_auto]">
           <div>
             <h2 id="alarma-titlu" className="flex items-center gap-2 text-2xl text-alarma">
-              <Siren className="h-6 w-6" aria-hidden="true" /> Sunați imediat la 112
+              <Siren className="h-6 w-6" aria-hidden="true" /> Semne de alarmă majore
             </h2>
             <ul className="mt-3 grid gap-1.5 text-[16px]">
               {ALARMA_SCURT.map((t) => (
@@ -90,7 +90,7 @@ export default async function Acasa() {
             </ul>
           </div>
           <div>
-            <h3 className="text-xl">Mergeți la medic în aceeași zi</h3>
+            <h3 className="text-xl">Necesită consult medical în aceeași zi</h3>
             <ul className="mt-3 grid gap-1.5 text-[16px]">
               {URGENT_SCURT.map((t) => (
                 <li key={t} className="flex gap-2"><span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-atentie" />{t}</li>
@@ -98,10 +98,7 @@ export default async function Acasa() {
             </ul>
           </div>
           <div className="flex flex-col gap-2 md:justify-center">
-            <a href="tel:112" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-alarma px-5 font-semibold text-white">
-              <Phone className="h-5 w-5" aria-hidden="true" /> 112
-            </a>
-            <Link href="/semne-de-alarma" className="inline-flex min-h-12 items-center justify-center gap-1 rounded-2xl border border-alarma/40 px-5 font-semibold text-alarma">
+            <Link href="/semne-de-alarma" className="inline-flex min-h-12 items-center justify-center gap-1 rounded-2xl bg-alarma px-5 font-semibold text-white">
               Lista completă <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

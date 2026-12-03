@@ -38,7 +38,7 @@ export function NotaNediagnostic() {
   return (
     <p className="text-sm text-gri">
       Rezultatul este orientativ și nu înlocuiește evaluarea medicală. Dacă observați un semn de alarmă, nu așteptați rezultatul
-      unui instrument: sunați la 112 sau mergeți la medic.
+      unui instrument: consultați imediat un medic.
     </p>
   );
 }
