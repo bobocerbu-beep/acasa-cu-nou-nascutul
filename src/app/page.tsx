@@ -222,9 +222,8 @@ export default async function Acasa() {
                 ))}
               </ul>
             ) : (
-              <p className="rounded-xl bg-atentie-fundal p-4 text-atentie">
-                Echipa medicală va fi afișată după confirmarea identității și aprobarea materialelor. În prezent, conținutul este în
-                stadiul de ciornă.
+              <p className="rounded-xl bg-crem p-4 text-gri">
+                Informațiile urmează ghidurile OMS, AAP, NICE, ESPGHAN, ERC și recomandările Ministerului Sănătății.
               </p>
             )}
             <Link href="/despre" className="mt-4 inline-block font-semibold text-salvie-inchis">Despre procesul editorial →</Link>

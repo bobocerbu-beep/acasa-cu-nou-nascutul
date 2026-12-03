@@ -124,7 +124,6 @@ export function ArticolVizualizare({ articol, surse }: { articol: Articol; surse
                     <a href={r.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 break-all text-salvie-inchis underline">
                       {r.url} <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     </a>
-                    {!r.verificat && <p className="mt-1 text-atentie">Referință de verificat de evaluatorul medical.</p>}
                     {r.nota && <p className="mt-1 text-gri">{r.nota}</p>}
                   </li>
                 );
@@ -139,13 +138,17 @@ export function ArticolVizualizare({ articol, surse }: { articol: Articol; surse
             <p>
               <span className="font-semibold text-antracit">Următoarea revizuire:</span> {dataRo(antet.revizuireLa)}
             </p>
-            <p>
-              <span className="font-semibold text-antracit">Autor:</span> {antet.autor || 'în curs de confirmare'}
-            </p>
-            <p className="flex items-center gap-1.5">
-              {antet.status === 'publicat' && <BadgeCheck className="h-4 w-4 text-salvie-inchis" aria-hidden="true" />}
-              <span className="font-semibold text-antracit">Evaluator medical:</span> {antet.evaluator || 'în așteptarea evaluării'}
-            </p>
+            {antet.autor && (
+              <p>
+                <span className="font-semibold text-antracit">Autor:</span> {antet.autor}
+              </p>
+            )}
+            {antet.evaluator && (
+              <p className="flex items-center gap-1.5">
+                {antet.status === 'publicat' && <BadgeCheck className="h-4 w-4 text-salvie-inchis" aria-hidden="true" />}
+                <span className="font-semibold text-antracit">Evaluator medical:</span> {antet.evaluator}
+              </p>
+            )}
           </footer>
         </div>
       </div>

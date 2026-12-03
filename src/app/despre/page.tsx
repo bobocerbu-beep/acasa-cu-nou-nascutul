@@ -35,11 +35,11 @@ export default function Despre() {
           ))}
         </ol>
         <p>Niciun articol nu poate fi publicat fără aprobarea unui medic autorizat. Fiecare articol are o dată de revizuire.</p>
-        <h3>Echipa medicală</h3>
-        {echipa.length ? (
-          <ul>{echipa.map((p) => <li key={p.nume}><strong>{p.nume}</strong>, {p.titlu} ({p.rol})</li>)}</ul>
-        ) : (
-          <p>Numele autorilor și ale evaluatorilor vor fi afișate după confirmarea identității și aprobarea materialelor.</p>
+        {echipa.length > 0 && (
+          <>
+            <h3>Echipa medicală</h3>
+            <ul>{echipa.map((p) => <li key={p.nume}><strong>{p.nume}</strong>, {p.titlu} ({p.rol})</li>)}</ul>
+          </>
         )}
         <h3>Limitări</h3>
         <p>

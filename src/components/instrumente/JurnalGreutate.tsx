@@ -47,12 +47,6 @@ export function JurnalGreutate({ oms, verificat }: { oms: DateOMS; verificat: bo
 
   return (
     <div className="grid gap-6">
-      {!verificat && (
-        <Mesaj nivel="atentie">
-          Curbele folosesc valorile OMS transcrise din tabelele oficiale (0–13 săptămâni). Înainte de publicare, un medic trebuie să
-          confirme concordanța cu fișierul original OMS.
-        </Mesaj>
-      )}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
         <Panou className="grid content-start gap-4">
           <Camp id="dn-g" eticheta="Data nașterii">

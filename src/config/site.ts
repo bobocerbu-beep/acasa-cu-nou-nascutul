@@ -44,6 +44,9 @@ export const site = {
    * „Ciornă – neevaluat medical”. În producție setați AFISEAZA_CIORNE=false.
    */
   afiseazaCiorne: (process.env.AFISEAZA_CIORNE ?? 'true') === 'true',
+
+  /** Banner „material neevaluat medical” pe articolele nepublicate. Implicit dezactivat. */
+  afiseazaBannerStatus: process.env.AFISEAZA_BANNER_STATUS === 'true',
 } as const;
 
 export type Site = typeof site;

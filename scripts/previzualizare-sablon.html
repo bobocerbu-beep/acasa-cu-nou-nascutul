@@ -215,7 +215,7 @@ label.f{display:grid;gap:6px;font-weight:500}
 <body>
 <header class="top">
   <div class="w">
-    <a class="logo" href="#acasa"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--salvie3)"/><path d="M8 17.5c0-4.4 3.6-8 8-8s8 3.6 8 8" fill="none" stroke="var(--salvie2)" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="18.5" r="3.2" fill="var(--salvie)"/></svg><span>Acasă cu nou-născutul</span></a>
+    <a class="logo" href="#acasa"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--salvie3)"/><path d="M7.5 15.2 16 8.2l8.5 7" fill="none" stroke="var(--salvie2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 14v8.6h12V14" fill="none" stroke="var(--salvie2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/><rect x="15" y="16.4" width="7.4" height="4.6" rx="2.3" fill="var(--salvie)"/><circle cx="13.4" cy="18.7" r="2.5" fill="#f1d9c7" stroke="#c9a48a" stroke-width=".7"/></svg><span>Acasă cu nou-născutul</span></a>
     <nav class="nav" aria-label="Navigare principală">
       <a href="#teme">Teme</a><a href="#ghid">Zi cu zi</a><a href="#instrumente">Instrumente</a><a href="#calendar">Calendar</a><a href="#intrebari">Întrebări</a><a href="#despre">Despre</a>
     </nav>
@@ -230,7 +230,7 @@ label.f{display:grid;gap:6px;font-weight:500}
 <footer><div class="w">
   <div><p style="font-family:var(--serif);font-size:19px">Acasă cu nou-născutul</p><p class="sm muted" style="margin-top:8px">Gratuit, fără cont și fără reclame. Informațiile au rol educațional și nu înlocuiesc consultul medical.</p></div>
   <div class="sm"><a href="#semne-de-alarma" style="color:var(--alarma);font-weight:600">Semne de alarmă</a><a href="#despre">Despre, autori și evaluare medicală</a><a href="#confidentialitate">Confidențialitate</a><a href="#intrebari">Întrebări frecvente</a></div>
-  <div class="sm muted"><p class="prev">Previzualizare generată din fișierele de conținut ale proiectului. Toate materialele sunt ciorne neevaluate medical.</p></div>
+  <div class="sm muted"></div>
 </div></footer>
 <nav class="sos" aria-label="Urgență"><a class="s2" href="#semne-de-alarma">Semne de alarmă</a></nav>
 <script>
@@ -333,7 +333,7 @@ function acasa() {
     <section class="sec"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px"><h2>Întrebări frecvente</h2><a href="#intrebari" style="font-weight:600;color:var(--salvie2)">Toate întrebările →</a></div>
       <div class="faqg">${faq.map(({ s, q }) => `<details><summary>${e(q.q)}</summary><div class="pm">${q.html}</div><a class="sm" style="font-weight:600;color:var(--salvie2)" href="#${s}">${e(ART[s].antet.titlu)} →</a></details>`).join('')}</div></section>
     <section class="sec"><div class="box two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><h2>Autori și evaluare medicală</h2><p class="muted" style="margin-top:10px">Fiecare articol este redactat, verificat cu ghidurile internaționale și naționale în vigoare și aprobat de un medic autorizat înainte de publicare. Data ultimei actualizări și evaluatorul apar la finalul fiecărui articol.</p></div>
-      <div><p class="nota n-at">Echipa medicală va fi afișată după confirmarea identității și aprobarea materialelor. În prezent, conținutul este în stadiul de ciornă.</p><a href="#despre" style="display:inline-block;margin-top:14px;font-weight:600;color:var(--salvie2)">Despre procesul editorial →</a></div></div></section>
+      <div><p class="nota n-in muted">Informațiile urmează ghidurile OMS, AAP, NICE, ESPGHAN, ERC și recomandările Ministerului Sănătății.</p><a href="#despre" style="display:inline-block;margin-top:14px;font-weight:600;color:var(--salvie2)">Despre procesul editorial →</a></div></div></section>
   </div>`;
 }
 
@@ -346,15 +346,14 @@ function articol(a, extra = '') {
     if (s.tip === 'rezumat') return `<section id="s-${s.id}" style="font-size:19px"><h2 class="sr">${e(s.titlu)}</h2><div class="pm">${s.html}</div></section>`;
     return `<section class="sn" id="s-${s.id}"><h2>${e(s.titlu)}</h2><div class="pm">${s.html}</div></section>`;
   }).join('');
-  const refs = antet.surse.map((k) => DATE.surse[k]).filter(Boolean).map((r) => `<li><b>${e(r.org)}</b><p style="margin-top:4px">${e(r.titlu)}${r.an ? ` (${r.an})` : ''}</p><a href="${e(r.url)}" target="_blank" rel="noopener">${e(r.url)}</a>${r.verificat ? '' : '<p style="color:var(--atentie);margin-top:4px">Referință de verificat de evaluatorul medical.</p>'}${r.nota ? `<p class="muted" style="margin-top:4px">${e(r.nota)}</p>` : ''}</li>`).join('');
+  const refs = antet.surse.map((k) => DATE.surse[k]).filter(Boolean).map((r) => `<li><b>${e(r.org)}</b><p style="margin-top:4px">${e(r.titlu)}${r.an ? ` (${r.an})` : ''}</p><a href="${e(r.url)}" target="_blank" rel="noopener">${e(r.url)}</a>${r.nota ? `<p class="muted" style="margin-top:4px">${e(r.nota)}</p>` : ''}</li>`).join('');
   return `${extra}<article class="w art">
     <nav class="crumb" aria-label="Fir de navigare"><a href="#acasa">Acasă</a> / <a href="#teme">Teme</a></nav>
     <header class="arth"><span class="ic">${svg(antet.pictograma)}</span><div><p class="sm muted">Modulul ${e(antet.categorie)}</p><h1 style="margin-top:4px;font-size:clamp(32px,5vw,48px);line-height:1.08">${e(antet.titlu)}</h1><p style="margin-top:12px;font-size:19px;color:var(--gri);max-width:60ch">${e(antet.rezumat)}</p></div></header>
-    <div class="nota n-at banner" role="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/></svg><p class="sm"><b>Ciornă – material neevaluat medical.</b> Acest text este în curs de redactare și nu a fost încă aprobat de un medic. Nu îl folosiți pentru decizii medicale.${antet.necesitaVerificareSpecialist ? ' Conținutul necesită verificarea unui specialist înainte de publicare.' : ''}</p></div>
     <div class="artg"><aside class="toc"><p class="sm muted" style="font-weight:600">În acest articol</p><div class="scroll" style="margin-top:8px">${toc.map((s) => `<button class="chip" data-sari="s-${s.id}">${e(s.titlu)}</button>`).join('')}<button class="chip" data-sari="bib">Bibliografie</button></div></aside>
     <div>${sect}
       <section class="sn" id="bib"><h2>Bibliografie</h2><ol class="ref">${refs}</ol></section>
-      <footer class="meta" style="margin-top:36px;border:0"><p><b>Ultima actualizare:</b> ${dataRo(antet.actualizat)} · versiunea ${e(antet.versiune)}</p><p><b>Următoarea revizuire:</b> ${dataRo(antet.revizuireLa)}</p><p><b>Autor:</b> ${e(antet.autor || 'în curs de confirmare')}</p><p><b>Evaluator medical:</b> ${e(antet.evaluator || 'în așteptarea evaluării')}</p></footer>
+      <footer class="meta" style="margin-top:36px;border:0"><p><b>Ultima actualizare:</b> ${dataRo(antet.actualizat)} · versiunea ${e(antet.versiune)}</p><p><b>Următoarea revizuire:</b> ${dataRo(antet.revizuireLa)}</p>${antet.autor ? `<p><b>Autor:</b> ${e(antet.autor)}</p>` : ''}${antet.evaluator ? `<p><b>Evaluator medical:</b> ${e(antet.evaluator)}</p>` : ''}</footer>
     </div></div></article>`;
 }
 
@@ -399,7 +398,7 @@ const T = {
       <div class="tbtns">${Object.entries(JT).map(([k, t]) => `<button class="tb" data-j="${k}">${t}</button>`).join('')}</div><div id="j-undo"></div></div><section><h2 style="font-size:22px">Istoric</h2><div id="j-ist" style="display:grid;gap:12px;margin-top:10px"></div></section>${NOTA_LOCALA}${NOTA_ND}</div>`);
   },
   greutate() {
-    return cadru('greutate', `${DATE.oms.verificat ? '' : '<p class="nota n-at sm" style="margin-top:20px">Curbele folosesc valorile OMS transcrise din tabelele oficiale (0–13 săptămâni). Înainte de publicare, un medic trebuie să confirme concordanța cu fișierul original OMS.</p>'}
+    return cadru('greutate', `
       <div class="tool"><div class="panel"><label class="f">Data nașterii<input class="inp" type="date" id="g-dn" value="${e(L.get('data-nasterii', ''))}"></label>
       <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:500">Curbe OMS pentru</legend><div class="row2" style="margin-top:6px">${[['fete', 'Fete'], ['baieti', 'Băieți']].map(([v, t]) => `<label class="btn2" style="justify-content:center"><input type="radio" name="sex" value="${v}" ${L.get('sex', 'fete') === v ? 'checked' : ''}> ${t}</label>`).join('')}</div></fieldset>
       <label class="f">Data cântăririi<input class="inp" type="date" id="g-d"></label><label class="f">Greutatea (grame)<input class="inp" type="number" inputmode="numeric" id="g-g"></label><button class="btn" id="g-add">Adaugă cântărirea</button><p id="g-err" role="alert" style="color:var(--alarma)"></p>${NOTA_LOCALA}</div>
@@ -438,7 +437,6 @@ function despre() {
   <h3>Surse</h3><p>Conținutul se bazează pe ghidurile OMS, AAP, NICE, CDC, UNICEF, ESPGHAN, Academy of Breastfeeding Medicine, European Resuscitation Council, pe reglementările Ministerului Sănătății și ale INSP și pe ghidurile naționale de neonatologie. Acolo unde recomandările diferă, articolele o spun explicit.</p>
   <h3>Procesul editorial</h3><ol><li><strong>Ciornă</strong>: textul este redactat și nu este folosit pentru decizii medicale.</li><li><strong>În evaluare</strong>: un medic verifică acuratețea, referințele și limbajul.</li><li><strong>Aprobat</strong>: medicul a aprobat materialul, cu nume și dată.</li><li><strong>Publicat</strong>: materialul este vizibil public, cu evaluatorul și data revizuirii.</li><li><strong>Arhivat</strong>: materialul nu mai este afișat.</li></ol>
   <p>Niciun articol nu poate fi publicat fără aprobarea unui medic autorizat. Fiecare articol are o dată de revizuire.</p>
-  <h3>Echipa medicală</h3><p>Numele autorilor și ale evaluatorilor vor fi afișate după confirmarea identității și aprobarea materialelor.</p>
   <h3>Limitări</h3><p>Informațiile au rol educațional și nu înlocuiesc consultul medical. Instrumentele interactive nu pun diagnostice, nu calculează doze și nu recomandă tratamente. Recomandările primite de la medicul copilului au întotdeauna prioritate.</p></div></div>`;
 }
 

@@ -19,8 +19,10 @@ export function Antet() {
         <Link href="/" className="flex items-center gap-2.5 font-display text-[17px] leading-tight">
           <svg viewBox="0 0 32 32" className="h-8 w-8 shrink-0" aria-hidden="true">
             <circle cx="16" cy="16" r="15" className="fill-salvie-deschis" />
-            <path d="M8 17.5c0-4.4 3.6-8 8-8s8 3.6 8 8" className="fill-none stroke-salvie-inchis" strokeWidth="1.6" strokeLinecap="round" />
-            <circle cx="16" cy="18.5" r="3.2" className="fill-salvie" />
+            <path d="M7.5 15.2 16 8.2l8.5 7" className="fill-none stroke-salvie-inchis" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M10 14v8.6h12V14" className="fill-none stroke-salvie-inchis" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" opacity="0.35" />
+            <rect x="15" y="16.4" width="7.4" height="4.6" rx="2.3" className="fill-salvie" />
+            <circle cx="13.4" cy="18.7" r="2.5" fill="#f1d9c7" stroke="#c9a48a" strokeWidth="0.7" />
           </svg>
           <span className="max-w-[9.5em] sm:max-w-none sm:whitespace-nowrap">{site.nume}</span>
         </Link>
